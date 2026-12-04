@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ImportBatchMapper">
+
+    <resultMap id="BaseResultMap" type="ImportBatch">
+<result column="batch_id" property="batchId" jdbcType="NUMERIC"/>
+        <result column="batch_no" property="batchNo" jdbcType="VARCHAR"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="operator_id" property="operatorId" jdbcType="NUMERIC"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="total_rows" property="totalRows" jdbcType="NUMERIC"/>
+        <result column="success_rows" property="successRows" jdbcType="NUMERIC"/>
+        <result column="failed_rows" property="failedRows" jdbcType="NUMERIC"/>
+        <result column="error_report_path" property="errorReportPath" jdbcType="VARCHAR"/>
+        <result column="started_at" property="startedAt" jdbcType="TIMESTAMP"/>
+        <result column="completed_at" property="completedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `batch_id`,
+        `batch_no`,
+        `company_id`,
+        `report_year`,
+        `operator_id`,
+        `status`,
+        `total_rows`,
+        `success_rows`,
+        `failed_rows`,
+        `error_report_path`,
+        `started_at`,
+        `completed_at`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="ImportBatch" useGeneratedKeys="true" keyProperty="batchId">
+        INSERT INTO `import_batch`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null">`batch_no`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="operatorId != null">`operator_id`,</if>
+            <if test="status != null">`status`,</if>
+            <if test="totalRows != null">`total_rows`,</if>
+            <if test="successRows != null">`success_rows`,</if>
+            <if test="failedRows != null">`failed_rows`,</if>
+            <if test="errorReportPath != null">`error_report_path`,</if>
+            <if test="startedAt != null">`started_at`,</if>
+            <if test="completedAt != null">`completed_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null">#{batchNo},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="operatorId != null">#{operatorId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="totalRows != null">#{totalRows},</if>
+            <if test="successRows != null">#{successRows},</if>
+            <if test="failedRows != null">#{failedRows},</if>
+            <if test="errorReportPath != null">#{errorReportPath},</if>
+            <if test="startedAt != null">#{startedAt},</if>
+            <if test="completedAt != null">#{completedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ImportBatch">
+        UPDATE `import_batch`
+        <set>
+        <if test="batchNo != null">`batch_no` = #{batchNo},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="operatorId != null">`operator_id` = #{operatorId},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="totalRows != null">`total_rows` = #{totalRows},</if>
+        <if test="successRows != null">`success_rows` = #{successRows},</if>
+        <if test="failedRows != null">`failed_rows` = #{failedRows},</if>
+        <if test="errorReportPath != null">`error_report_path` = #{errorReportPath},</if>
+        <if test="startedAt != null">`started_at` = #{startedAt},</if>
+        <if test="completedAt != null">`completed_at` = #{completedAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `batch_id` = #{batchId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `import_batch` WHERE `batch_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `import_batch`
+        WHERE `batch_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ImportBatch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `import_batch`
+        <where>
+        <if test="batchNo != null"> AND `batch_no` = #{batchNo}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="operatorId != null"> AND `operator_id` = #{operatorId}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="totalRows != null"> AND `total_rows` = #{totalRows}</if>
+        <if test="successRows != null"> AND `success_rows` = #{successRows}</if>
+        <if test="failedRows != null"> AND `failed_rows` = #{failedRows}</if>
+        <if test="errorReportPath != null"> AND `error_report_path` = #{errorReportPath}</if>
+        <if test="startedAt != null"> AND `started_at` = #{startedAt}</if>
+        <if test="completedAt != null"> AND `completed_at` = #{completedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ImportBatch" resultType="long">
+        SELECT COUNT(*)
+        FROM `import_batch`
+        <where>
+        <if test="batchNo != null"> AND `batch_no` = #{batchNo}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="operatorId != null"> AND `operator_id` = #{operatorId}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="totalRows != null"> AND `total_rows` = #{totalRows}</if>
+        <if test="successRows != null"> AND `success_rows` = #{successRows}</if>
+        <if test="failedRows != null"> AND `failed_rows` = #{failedRows}</if>
+        <if test="errorReportPath != null"> AND `error_report_path` = #{errorReportPath}</if>
+        <if test="startedAt != null"> AND `started_at` = #{startedAt}</if>
+        <if test="completedAt != null"> AND `completed_at` = #{completedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

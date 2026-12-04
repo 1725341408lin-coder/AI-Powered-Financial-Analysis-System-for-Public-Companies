@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.UserCompanyFollowMapper">
+
+    <resultMap id="BaseResultMap" type="UserCompanyFollow">
+<result column="follow_id" property="followId" jdbcType="NUMERIC"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="sort_no" property="sortNo" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `follow_id`,
+        `user_id`,
+        `company_id`,
+        `sort_no`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="UserCompanyFollow" useGeneratedKeys="true" keyProperty="followId">
+        INSERT INTO `user_company_follow`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">`user_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="sortNo != null">`sort_no`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="sortNo != null">#{sortNo},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="UserCompanyFollow">
+        UPDATE `user_company_follow`
+        <set>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="sortNo != null">`sort_no` = #{sortNo},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `follow_id` = #{followId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `user_company_follow` WHERE `follow_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_company_follow`
+        WHERE `follow_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="UserCompanyFollow" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_company_follow`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="sortNo != null"> AND `sort_no` = #{sortNo}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="UserCompanyFollow" resultType="long">
+        SELECT COUNT(*)
+        FROM `user_company_follow`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="sortNo != null"> AND `sort_no` = #{sortNo}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

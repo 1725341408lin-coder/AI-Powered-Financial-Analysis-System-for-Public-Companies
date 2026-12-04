@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.AnalysisTaskMapper">
+
+    <resultMap id="BaseResultMap" type="AnalysisTask">
+<result column="task_id" property="taskId" jdbcType="NUMERIC"/>
+        <result column="task_no" property="taskNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="plan_id" property="planId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="task_type" property="taskType" jdbcType="VARCHAR"/>
+        <result column="year_start" property="yearStart" jdbcType="NUMERIC"/>
+        <result column="year_end" property="yearEnd" jdbcType="NUMERIC"/>
+        <result column="engine_type" property="engineType" jdbcType="VARCHAR"/>
+        <result column="engine_job_id" property="engineJobId" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="progress" property="progress" jdbcType="DECIMAL"/>
+        <result column="retry_count" property="retryCount" jdbcType="NUMERIC"/>
+        <result column="error_message" property="errorMessage" jdbcType="VARCHAR"/>
+        <result column="started_at" property="startedAt" jdbcType="TIMESTAMP"/>
+        <result column="finished_at" property="finishedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `task_id`,
+        `task_no`,
+        `user_id`,
+        `plan_id`,
+        `company_id`,
+        `task_type`,
+        `year_start`,
+        `year_end`,
+        `engine_type`,
+        `engine_job_id`,
+        `status`,
+        `progress`,
+        `retry_count`,
+        `error_message`,
+        `started_at`,
+        `finished_at`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="AnalysisTask" useGeneratedKeys="true" keyProperty="taskId">
+        INSERT INTO `analysis_task`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskNo != null">`task_no`,</if>
+            <if test="userId != null">`user_id`,</if>
+            <if test="planId != null">`plan_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="taskType != null">`task_type`,</if>
+            <if test="yearStart != null">`year_start`,</if>
+            <if test="yearEnd != null">`year_end`,</if>
+            <if test="engineType != null">`engine_type`,</if>
+            <if test="engineJobId != null">`engine_job_id`,</if>
+            <if test="status != null">`status`,</if>
+            <if test="progress != null">`progress`,</if>
+            <if test="retryCount != null">`retry_count`,</if>
+            <if test="errorMessage != null">`error_message`,</if>
+            <if test="startedAt != null">`started_at`,</if>
+            <if test="finishedAt != null">`finished_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="taskNo != null">#{taskNo},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="taskType != null">#{taskType},</if>
+            <if test="yearStart != null">#{yearStart},</if>
+            <if test="yearEnd != null">#{yearEnd},</if>
+            <if test="engineType != null">#{engineType},</if>
+            <if test="engineJobId != null">#{engineJobId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="progress != null">#{progress},</if>
+            <if test="retryCount != null">#{retryCount},</if>
+            <if test="errorMessage != null">#{errorMessage},</if>
+            <if test="startedAt != null">#{startedAt},</if>
+            <if test="finishedAt != null">#{finishedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="AnalysisTask">
+        UPDATE `analysis_task`
+        <set>
+        <if test="taskNo != null">`task_no` = #{taskNo},</if>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="planId != null">`plan_id` = #{planId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="taskType != null">`task_type` = #{taskType},</if>
+        <if test="yearStart != null">`year_start` = #{yearStart},</if>
+        <if test="yearEnd != null">`year_end` = #{yearEnd},</if>
+        <if test="engineType != null">`engine_type` = #{engineType},</if>
+        <if test="engineJobId != null">`engine_job_id` = #{engineJobId},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="progress != null">`progress` = #{progress},</if>
+        <if test="retryCount != null">`retry_count` = #{retryCount},</if>
+        <if test="errorMessage != null">`error_message` = #{errorMessage},</if>
+        <if test="startedAt != null">`started_at` = #{startedAt},</if>
+        <if test="finishedAt != null">`finished_at` = #{finishedAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `task_id` = #{taskId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `analysis_task` WHERE `task_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_task`
+        WHERE `task_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="AnalysisTask" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_task`
+        <where>
+        <if test="taskNo != null"> AND `task_no` = #{taskNo}</if>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="taskType != null"> AND `task_type` = #{taskType}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="engineType != null"> AND `engine_type` = #{engineType}</if>
+        <if test="engineJobId != null"> AND `engine_job_id` = #{engineJobId}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="progress != null"> AND `progress` = #{progress}</if>
+        <if test="retryCount != null"> AND `retry_count` = #{retryCount}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="startedAt != null"> AND `started_at` = #{startedAt}</if>
+        <if test="finishedAt != null"> AND `finished_at` = #{finishedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="AnalysisTask" resultType="long">
+        SELECT COUNT(*)
+        FROM `analysis_task`
+        <where>
+        <if test="taskNo != null"> AND `task_no` = #{taskNo}</if>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="taskType != null"> AND `task_type` = #{taskType}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="engineType != null"> AND `engine_type` = #{engineType}</if>
+        <if test="engineJobId != null"> AND `engine_job_id` = #{engineJobId}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="progress != null"> AND `progress` = #{progress}</if>
+        <if test="retryCount != null"> AND `retry_count` = #{retryCount}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="startedAt != null"> AND `started_at` = #{startedAt}</if>
+        <if test="finishedAt != null"> AND `finished_at` = #{finishedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysUserPreferenceMapper">
+
+    <resultMap id="BaseResultMap" type="SysUserPreference">
+<result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="default_company_id" property="defaultCompanyId" jdbcType="NUMERIC"/>
+        <result column="default_start_year" property="defaultStartYear" jdbcType="NUMERIC"/>
+        <result column="default_end_year" property="defaultEndYear" jdbcType="NUMERIC"/>
+        <result column="analysis_display_mode" property="analysisDisplayMode" jdbcType="VARCHAR"/>
+        <result column="notify_inapp" property="notifyInapp" jdbcType="NUMERIC"/>
+        <result column="notify_email" property="notifyEmail" jdbcType="NUMERIC"/>
+        <result column="notify_sms" property="notifySms" jdbcType="NUMERIC"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `user_id`,
+        `default_company_id`,
+        `default_start_year`,
+        `default_end_year`,
+        `analysis_display_mode`,
+        `notify_inapp`,
+        `notify_email`,
+        `notify_sms`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysUserPreference">
+        INSERT INTO `sys_user_preference`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">`user_id`,</if>
+            <if test="defaultCompanyId != null">`default_company_id`,</if>
+            <if test="defaultStartYear != null">`default_start_year`,</if>
+            <if test="defaultEndYear != null">`default_end_year`,</if>
+            <if test="analysisDisplayMode != null">`analysis_display_mode`,</if>
+            <if test="notifyInapp != null">`notify_inapp`,</if>
+            <if test="notifyEmail != null">`notify_email`,</if>
+            <if test="notifySms != null">`notify_sms`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="defaultCompanyId != null">#{defaultCompanyId},</if>
+            <if test="defaultStartYear != null">#{defaultStartYear},</if>
+            <if test="defaultEndYear != null">#{defaultEndYear},</if>
+            <if test="analysisDisplayMode != null">#{analysisDisplayMode},</if>
+            <if test="notifyInapp != null">#{notifyInapp},</if>
+            <if test="notifyEmail != null">#{notifyEmail},</if>
+            <if test="notifySms != null">#{notifySms},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysUserPreference">
+        UPDATE `sys_user_preference`
+        <set>
+        <if test="defaultCompanyId != null">`default_company_id` = #{defaultCompanyId},</if>
+        <if test="defaultStartYear != null">`default_start_year` = #{defaultStartYear},</if>
+        <if test="defaultEndYear != null">`default_end_year` = #{defaultEndYear},</if>
+        <if test="analysisDisplayMode != null">`analysis_display_mode` = #{analysisDisplayMode},</if>
+        <if test="notifyInapp != null">`notify_inapp` = #{notifyInapp},</if>
+        <if test="notifyEmail != null">`notify_email` = #{notifyEmail},</if>
+        <if test="notifySms != null">`notify_sms` = #{notifySms},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `user_id` = #{userId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_user_preference` WHERE `user_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_user_preference`
+        WHERE `user_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysUserPreference" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_user_preference`
+        <where>
+        <if test="defaultCompanyId != null"> AND `default_company_id` = #{defaultCompanyId}</if>
+        <if test="defaultStartYear != null"> AND `default_start_year` = #{defaultStartYear}</if>
+        <if test="defaultEndYear != null"> AND `default_end_year` = #{defaultEndYear}</if>
+        <if test="analysisDisplayMode != null"> AND `analysis_display_mode` = #{analysisDisplayMode}</if>
+        <if test="notifyInapp != null"> AND `notify_inapp` = #{notifyInapp}</if>
+        <if test="notifyEmail != null"> AND `notify_email` = #{notifyEmail}</if>
+        <if test="notifySms != null"> AND `notify_sms` = #{notifySms}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysUserPreference" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_user_preference`
+        <where>
+        <if test="defaultCompanyId != null"> AND `default_company_id` = #{defaultCompanyId}</if>
+        <if test="defaultStartYear != null"> AND `default_start_year` = #{defaultStartYear}</if>
+        <if test="defaultEndYear != null"> AND `default_end_year` = #{defaultEndYear}</if>
+        <if test="analysisDisplayMode != null"> AND `analysis_display_mode` = #{analysisDisplayMode}</if>
+        <if test="notifyInapp != null"> AND `notify_inapp` = #{notifyInapp}</if>
+        <if test="notifyEmail != null"> AND `notify_email` = #{notifyEmail}</if>
+        <if test="notifySms != null"> AND `notify_sms` = #{notifySms}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

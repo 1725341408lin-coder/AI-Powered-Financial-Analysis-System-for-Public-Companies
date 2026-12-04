@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysParamMapper">
+
+    <resultMap id="BaseResultMap" type="SysParam">
+<result column="param_id" property="paramId" jdbcType="NUMERIC"/>
+        <result column="param_key" property="paramKey" jdbcType="VARCHAR"/>
+        <result column="param_name" property="paramName" jdbcType="VARCHAR"/>
+        <result column="param_value" property="paramValue" jdbcType="VARCHAR"/>
+        <result column="param_type" property="paramType" jdbcType="VARCHAR"/>
+        <result column="value_min" property="valueMin" jdbcType="DECIMAL"/>
+        <result column="value_max" property="valueMax" jdbcType="DECIMAL"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="update_reason" property="updateReason" jdbcType="VARCHAR"/>
+        <result column="updated_by" property="updatedBy" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `param_id`,
+        `param_key`,
+        `param_name`,
+        `param_value`,
+        `param_type`,
+        `value_min`,
+        `value_max`,
+        `description`,
+        `update_reason`,
+        `updated_by`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysParam" useGeneratedKeys="true" keyProperty="paramId">
+        INSERT INTO `sys_param`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="paramKey != null">`param_key`,</if>
+            <if test="paramName != null">`param_name`,</if>
+            <if test="paramValue != null">`param_value`,</if>
+            <if test="paramType != null">`param_type`,</if>
+            <if test="valueMin != null">`value_min`,</if>
+            <if test="valueMax != null">`value_max`,</if>
+            <if test="description != null">`description`,</if>
+            <if test="updateReason != null">`update_reason`,</if>
+            <if test="updatedBy != null">`updated_by`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="paramKey != null">#{paramKey},</if>
+            <if test="paramName != null">#{paramName},</if>
+            <if test="paramValue != null">#{paramValue},</if>
+            <if test="paramType != null">#{paramType},</if>
+            <if test="valueMin != null">#{valueMin},</if>
+            <if test="valueMax != null">#{valueMax},</if>
+            <if test="description != null">#{description},</if>
+            <if test="updateReason != null">#{updateReason},</if>
+            <if test="updatedBy != null">#{updatedBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysParam">
+        UPDATE `sys_param`
+        <set>
+        <if test="paramKey != null">`param_key` = #{paramKey},</if>
+        <if test="paramName != null">`param_name` = #{paramName},</if>
+        <if test="paramValue != null">`param_value` = #{paramValue},</if>
+        <if test="paramType != null">`param_type` = #{paramType},</if>
+        <if test="valueMin != null">`value_min` = #{valueMin},</if>
+        <if test="valueMax != null">`value_max` = #{valueMax},</if>
+        <if test="description != null">`description` = #{description},</if>
+        <if test="updateReason != null">`update_reason` = #{updateReason},</if>
+        <if test="updatedBy != null">`updated_by` = #{updatedBy},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `param_id` = #{paramId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_param` WHERE `param_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_param`
+        WHERE `param_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysParam" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_param`
+        <where>
+        <if test="paramKey != null"> AND `param_key` = #{paramKey}</if>
+        <if test="paramName != null"> AND `param_name` = #{paramName}</if>
+        <if test="paramValue != null"> AND `param_value` = #{paramValue}</if>
+        <if test="paramType != null"> AND `param_type` = #{paramType}</if>
+        <if test="valueMin != null"> AND `value_min` = #{valueMin}</if>
+        <if test="valueMax != null"> AND `value_max` = #{valueMax}</if>
+        <if test="description != null"> AND `description` = #{description}</if>
+        <if test="updateReason != null"> AND `update_reason` = #{updateReason}</if>
+        <if test="updatedBy != null"> AND `updated_by` = #{updatedBy}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysParam" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_param`
+        <where>
+        <if test="paramKey != null"> AND `param_key` = #{paramKey}</if>
+        <if test="paramName != null"> AND `param_name` = #{paramName}</if>
+        <if test="paramValue != null"> AND `param_value` = #{paramValue}</if>
+        <if test="paramType != null"> AND `param_type` = #{paramType}</if>
+        <if test="valueMin != null"> AND `value_min` = #{valueMin}</if>
+        <if test="valueMax != null"> AND `value_max` = #{valueMax}</if>
+        <if test="description != null"> AND `description` = #{description}</if>
+        <if test="updateReason != null"> AND `update_reason` = #{updateReason}</if>
+        <if test="updatedBy != null"> AND `updated_by` = #{updatedBy}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

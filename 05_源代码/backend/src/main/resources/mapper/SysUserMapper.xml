@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysUserMapper">
+
+    <resultMap id="BaseResultMap" type="SysUser">
+<result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="username" property="username" jdbcType="VARCHAR"/>
+        <result column="password_hash" property="passwordHash" jdbcType="VARCHAR"/>
+        <result column="real_name" property="realName" jdbcType="VARCHAR"/>
+        <result column="role_code" property="roleCode" jdbcType="VARCHAR"/>
+        <result column="department" property="department" jdbcType="VARCHAR"/>
+        <result column="email" property="email" jdbcType="VARCHAR"/>
+        <result column="phone" property="phone" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="NUMERIC"/>
+        <result column="fail_count" property="failCount" jdbcType="NUMERIC"/>
+        <result column="last_login_at" property="lastLoginAt" jdbcType="TIMESTAMP"/>
+        <result column="password_changed_at" property="passwordChangedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `user_id`,
+        `username`,
+        `password_hash`,
+        `real_name`,
+        `role_code`,
+        `department`,
+        `email`,
+        `phone`,
+        `status`,
+        `fail_count`,
+        `last_login_at`,
+        `password_changed_at`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysUser" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO `sys_user`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null">`username`,</if>
+            <if test="passwordHash != null">`password_hash`,</if>
+            <if test="realName != null">`real_name`,</if>
+            <if test="roleCode != null">`role_code`,</if>
+            <if test="department != null">`department`,</if>
+            <if test="email != null">`email`,</if>
+            <if test="phone != null">`phone`,</if>
+            <if test="status != null">`status`,</if>
+            <if test="failCount != null">`fail_count`,</if>
+            <if test="lastLoginAt != null">`last_login_at`,</if>
+            <if test="passwordChangedAt != null">`password_changed_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="username != null">#{username},</if>
+            <if test="passwordHash != null">#{passwordHash},</if>
+            <if test="realName != null">#{realName},</if>
+            <if test="roleCode != null">#{roleCode},</if>
+            <if test="department != null">#{department},</if>
+            <if test="email != null">#{email},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="status != null">#{status},</if>
+            <if test="failCount != null">#{failCount},</if>
+            <if test="lastLoginAt != null">#{lastLoginAt},</if>
+            <if test="passwordChangedAt != null">#{passwordChangedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysUser">
+        UPDATE `sys_user`
+        <set>
+        <if test="username != null">`username` = #{username},</if>
+        <if test="passwordHash != null">`password_hash` = #{passwordHash},</if>
+        <if test="realName != null">`real_name` = #{realName},</if>
+        <if test="roleCode != null">`role_code` = #{roleCode},</if>
+        <if test="department != null">`department` = #{department},</if>
+        <if test="email != null">`email` = #{email},</if>
+        <if test="phone != null">`phone` = #{phone},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="failCount != null">`fail_count` = #{failCount},</if>
+        <if test="lastLoginAt != null">`last_login_at` = #{lastLoginAt},</if>
+        <if test="passwordChangedAt != null">`password_changed_at` = #{passwordChangedAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `user_id` = #{userId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_user` WHERE `user_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_user`
+        WHERE `user_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysUser" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_user`
+        <where>
+        <if test="username != null"> AND `username` = #{username}</if>
+        <if test="passwordHash != null"> AND `password_hash` = #{passwordHash}</if>
+        <if test="realName != null"> AND `real_name` = #{realName}</if>
+        <if test="roleCode != null"> AND `role_code` = #{roleCode}</if>
+        <if test="department != null"> AND `department` = #{department}</if>
+        <if test="email != null"> AND `email` = #{email}</if>
+        <if test="phone != null"> AND `phone` = #{phone}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="failCount != null"> AND `fail_count` = #{failCount}</if>
+        <if test="lastLoginAt != null"> AND `last_login_at` = #{lastLoginAt}</if>
+        <if test="passwordChangedAt != null"> AND `password_changed_at` = #{passwordChangedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysUser" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_user`
+        <where>
+        <if test="username != null"> AND `username` = #{username}</if>
+        <if test="passwordHash != null"> AND `password_hash` = #{passwordHash}</if>
+        <if test="realName != null"> AND `real_name` = #{realName}</if>
+        <if test="roleCode != null"> AND `role_code` = #{roleCode}</if>
+        <if test="department != null"> AND `department` = #{department}</if>
+        <if test="email != null"> AND `email` = #{email}</if>
+        <if test="phone != null"> AND `phone` = #{phone}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="failCount != null"> AND `fail_count` = #{failCount}</if>
+        <if test="lastLoginAt != null"> AND `last_login_at` = #{lastLoginAt}</if>
+        <if test="passwordChangedAt != null"> AND `password_changed_at` = #{passwordChangedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

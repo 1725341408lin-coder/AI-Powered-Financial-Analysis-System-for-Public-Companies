@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ImportErrorMapper">
+
+    <resultMap id="BaseResultMap" type="ImportError">
+<result column="error_id" property="errorId" jdbcType="NUMERIC"/>
+        <result column="batch_id" property="batchId" jdbcType="NUMERIC"/>
+        <result column="report_id" property="reportId" jdbcType="NUMERIC"/>
+        <result column="source_row_no" property="sourceRowNo" jdbcType="NUMERIC"/>
+        <result column="source_column_no" property="sourceColumnNo" jdbcType="NUMERIC"/>
+        <result column="field_name" property="fieldName" jdbcType="VARCHAR"/>
+        <result column="error_code" property="errorCode" jdbcType="VARCHAR"/>
+        <result column="error_message" property="errorMessage" jdbcType="VARCHAR"/>
+        <result column="raw_data" property="rawData" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `error_id`,
+        `batch_id`,
+        `report_id`,
+        `source_row_no`,
+        `source_column_no`,
+        `field_name`,
+        `error_code`,
+        `error_message`,
+        `raw_data`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="ImportError" useGeneratedKeys="true" keyProperty="errorId">
+        INSERT INTO `import_error`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">`batch_id`,</if>
+            <if test="reportId != null">`report_id`,</if>
+            <if test="sourceRowNo != null">`source_row_no`,</if>
+            <if test="sourceColumnNo != null">`source_column_no`,</if>
+            <if test="fieldName != null">`field_name`,</if>
+            <if test="errorCode != null">`error_code`,</if>
+            <if test="errorMessage != null">`error_message`,</if>
+            <if test="rawData != null">`raw_data`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="reportId != null">#{reportId},</if>
+            <if test="sourceRowNo != null">#{sourceRowNo},</if>
+            <if test="sourceColumnNo != null">#{sourceColumnNo},</if>
+            <if test="fieldName != null">#{fieldName},</if>
+            <if test="errorCode != null">#{errorCode},</if>
+            <if test="errorMessage != null">#{errorMessage},</if>
+            <if test="rawData != null">#{rawData},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ImportError">
+        UPDATE `import_error`
+        <set>
+        <if test="batchId != null">`batch_id` = #{batchId},</if>
+        <if test="reportId != null">`report_id` = #{reportId},</if>
+        <if test="sourceRowNo != null">`source_row_no` = #{sourceRowNo},</if>
+        <if test="sourceColumnNo != null">`source_column_no` = #{sourceColumnNo},</if>
+        <if test="fieldName != null">`field_name` = #{fieldName},</if>
+        <if test="errorCode != null">`error_code` = #{errorCode},</if>
+        <if test="errorMessage != null">`error_message` = #{errorMessage},</if>
+        <if test="rawData != null">`raw_data` = #{rawData},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `error_id` = #{errorId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `import_error` WHERE `error_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `import_error`
+        WHERE `error_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ImportError" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `import_error`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="sourceColumnNo != null"> AND `source_column_no` = #{sourceColumnNo}</if>
+        <if test="fieldName != null"> AND `field_name` = #{fieldName}</if>
+        <if test="errorCode != null"> AND `error_code` = #{errorCode}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="rawData != null"> AND `raw_data` = #{rawData}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ImportError" resultType="long">
+        SELECT COUNT(*)
+        FROM `import_error`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="sourceColumnNo != null"> AND `source_column_no` = #{sourceColumnNo}</if>
+        <if test="fieldName != null"> AND `field_name` = #{fieldName}</if>
+        <if test="errorCode != null"> AND `error_code` = #{errorCode}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="rawData != null"> AND `raw_data` = #{rawData}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

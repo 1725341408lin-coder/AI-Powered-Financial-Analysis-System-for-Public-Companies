@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysRoleMapper">
+
+    <resultMap id="BaseResultMap" type="SysRole">
+<result column="role_code" property="roleCode" jdbcType="VARCHAR"/>
+        <result column="role_name" property="roleName" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `role_code`,
+        `role_name`,
+        `description`,
+        `status`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysRole">
+        INSERT INTO `sys_role`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roleCode != null">`role_code`,</if>
+            <if test="roleName != null">`role_name`,</if>
+            <if test="description != null">`description`,</if>
+            <if test="status != null">`status`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="roleCode != null">#{roleCode},</if>
+            <if test="roleName != null">#{roleName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysRole">
+        UPDATE `sys_role`
+        <set>
+        <if test="roleName != null">`role_name` = #{roleName},</if>
+        <if test="description != null">`description` = #{description},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `role_code` = #{roleCode}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_role` WHERE `role_code` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_role`
+        WHERE `role_code` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysRole" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_role`
+        <where>
+        <if test="roleName != null"> AND `role_name` = #{roleName}</if>
+        <if test="description != null"> AND `description` = #{description}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysRole" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_role`
+        <where>
+        <if test="roleName != null"> AND `role_name` = #{roleName}</if>
+        <if test="description != null"> AND `description` = #{description}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

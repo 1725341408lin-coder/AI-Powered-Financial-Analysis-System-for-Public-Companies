@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.AnalysisResultMapper">
+
+    <resultMap id="BaseResultMap" type="AnalysisResult">
+<result column="result_id" property="resultId" jdbcType="NUMERIC"/>
+        <result column="task_id" property="taskId" jdbcType="NUMERIC"/>
+        <result column="plan_id" property="planId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="indicator_id" property="indicatorId" jdbcType="NUMERIC"/>
+        <result column="report_date" property="reportDate" jdbcType="DATE"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="indicator_code" property="indicatorCode" jdbcType="VARCHAR"/>
+        <result column="indicator_value" property="indicatorValue" jdbcType="DECIMAL"/>
+        <result column="result_type" property="resultType" jdbcType="VARCHAR"/>
+        <result column="result_json" property="resultJson" jdbcType="VARCHAR"/>
+        <result column="conclusion_text" property="conclusionText" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `result_id`,
+        `task_id`,
+        `plan_id`,
+        `company_id`,
+        `indicator_id`,
+        `report_date`,
+        `report_year`,
+        `indicator_code`,
+        `indicator_value`,
+        `result_type`,
+        `result_json`,
+        `conclusion_text`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="AnalysisResult" useGeneratedKeys="true" keyProperty="resultId">
+        INSERT INTO `analysis_result`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">`task_id`,</if>
+            <if test="planId != null">`plan_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="indicatorId != null">`indicator_id`,</if>
+            <if test="reportDate != null">`report_date`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="indicatorCode != null">`indicator_code`,</if>
+            <if test="indicatorValue != null">`indicator_value`,</if>
+            <if test="resultType != null">`result_type`,</if>
+            <if test="resultJson != null">`result_json`,</if>
+            <if test="conclusionText != null">`conclusion_text`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="indicatorId != null">#{indicatorId},</if>
+            <if test="reportDate != null">#{reportDate},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="indicatorCode != null">#{indicatorCode},</if>
+            <if test="indicatorValue != null">#{indicatorValue},</if>
+            <if test="resultType != null">#{resultType},</if>
+            <if test="resultJson != null">#{resultJson},</if>
+            <if test="conclusionText != null">#{conclusionText},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="AnalysisResult">
+        UPDATE `analysis_result`
+        <set>
+        <if test="taskId != null">`task_id` = #{taskId},</if>
+        <if test="planId != null">`plan_id` = #{planId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="indicatorId != null">`indicator_id` = #{indicatorId},</if>
+        <if test="reportDate != null">`report_date` = #{reportDate},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="indicatorCode != null">`indicator_code` = #{indicatorCode},</if>
+        <if test="indicatorValue != null">`indicator_value` = #{indicatorValue},</if>
+        <if test="resultType != null">`result_type` = #{resultType},</if>
+        <if test="resultJson != null">`result_json` = #{resultJson},</if>
+        <if test="conclusionText != null">`conclusion_text` = #{conclusionText},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `result_id` = #{resultId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `analysis_result` WHERE `result_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_result`
+        WHERE `result_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="AnalysisResult" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_result`
+        <where>
+        <if test="taskId != null"> AND `task_id` = #{taskId}</if>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="indicatorCode != null"> AND `indicator_code` = #{indicatorCode}</if>
+        <if test="indicatorValue != null"> AND `indicator_value` = #{indicatorValue}</if>
+        <if test="resultType != null"> AND `result_type` = #{resultType}</if>
+        <if test="resultJson != null"> AND `result_json` = #{resultJson}</if>
+        <if test="conclusionText != null"> AND `conclusion_text` = #{conclusionText}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="AnalysisResult" resultType="long">
+        SELECT COUNT(*)
+        FROM `analysis_result`
+        <where>
+        <if test="taskId != null"> AND `task_id` = #{taskId}</if>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="indicatorCode != null"> AND `indicator_code` = #{indicatorCode}</if>
+        <if test="indicatorValue != null"> AND `indicator_value` = #{indicatorValue}</if>
+        <if test="resultType != null"> AND `result_type` = #{resultType}</if>
+        <if test="resultJson != null"> AND `result_json` = #{resultJson}</if>
+        <if test="conclusionText != null"> AND `conclusion_text` = #{conclusionText}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

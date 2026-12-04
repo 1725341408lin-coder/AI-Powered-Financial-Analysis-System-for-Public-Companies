@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ReportValidationMapper">
+
+    <resultMap id="BaseResultMap" type="ReportValidation">
+<result column="validation_id" property="validationId" jdbcType="NUMERIC"/>
+        <result column="batch_id" property="batchId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="report_date" property="reportDate" jdbcType="DATE"/>
+        <result column="primary_report_id" property="primaryReportId" jdbcType="NUMERIC"/>
+        <result column="related_report_id" property="relatedReportId" jdbcType="NUMERIC"/>
+        <result column="rule_code" property="ruleCode" jdbcType="VARCHAR"/>
+        <result column="rule_name" property="ruleName" jdbcType="VARCHAR"/>
+        <result column="rule_level" property="ruleLevel" jdbcType="VARCHAR"/>
+        <result column="validation_status" property="validationStatus" jdbcType="VARCHAR"/>
+        <result column="expected_amount" property="expectedAmount" jdbcType="DECIMAL"/>
+        <result column="actual_amount" property="actualAmount" jdbcType="DECIMAL"/>
+        <result column="difference_amount" property="differenceAmount" jdbcType="DECIMAL"/>
+        <result column="message" property="message" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `validation_id`,
+        `batch_id`,
+        `company_id`,
+        `report_date`,
+        `primary_report_id`,
+        `related_report_id`,
+        `rule_code`,
+        `rule_name`,
+        `rule_level`,
+        `validation_status`,
+        `expected_amount`,
+        `actual_amount`,
+        `difference_amount`,
+        `message`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="ReportValidation" useGeneratedKeys="true" keyProperty="validationId">
+        INSERT INTO `report_validation`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">`batch_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="reportDate != null">`report_date`,</if>
+            <if test="primaryReportId != null">`primary_report_id`,</if>
+            <if test="relatedReportId != null">`related_report_id`,</if>
+            <if test="ruleCode != null">`rule_code`,</if>
+            <if test="ruleName != null">`rule_name`,</if>
+            <if test="ruleLevel != null">`rule_level`,</if>
+            <if test="validationStatus != null">`validation_status`,</if>
+            <if test="expectedAmount != null">`expected_amount`,</if>
+            <if test="actualAmount != null">`actual_amount`,</if>
+            <if test="differenceAmount != null">`difference_amount`,</if>
+            <if test="message != null">`message`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="reportDate != null">#{reportDate},</if>
+            <if test="primaryReportId != null">#{primaryReportId},</if>
+            <if test="relatedReportId != null">#{relatedReportId},</if>
+            <if test="ruleCode != null">#{ruleCode},</if>
+            <if test="ruleName != null">#{ruleName},</if>
+            <if test="ruleLevel != null">#{ruleLevel},</if>
+            <if test="validationStatus != null">#{validationStatus},</if>
+            <if test="expectedAmount != null">#{expectedAmount},</if>
+            <if test="actualAmount != null">#{actualAmount},</if>
+            <if test="differenceAmount != null">#{differenceAmount},</if>
+            <if test="message != null">#{message},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ReportValidation">
+        UPDATE `report_validation`
+        <set>
+        <if test="batchId != null">`batch_id` = #{batchId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="reportDate != null">`report_date` = #{reportDate},</if>
+        <if test="primaryReportId != null">`primary_report_id` = #{primaryReportId},</if>
+        <if test="relatedReportId != null">`related_report_id` = #{relatedReportId},</if>
+        <if test="ruleCode != null">`rule_code` = #{ruleCode},</if>
+        <if test="ruleName != null">`rule_name` = #{ruleName},</if>
+        <if test="ruleLevel != null">`rule_level` = #{ruleLevel},</if>
+        <if test="validationStatus != null">`validation_status` = #{validationStatus},</if>
+        <if test="expectedAmount != null">`expected_amount` = #{expectedAmount},</if>
+        <if test="actualAmount != null">`actual_amount` = #{actualAmount},</if>
+        <if test="differenceAmount != null">`difference_amount` = #{differenceAmount},</if>
+        <if test="message != null">`message` = #{message},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `validation_id` = #{validationId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `report_validation` WHERE `validation_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `report_validation`
+        WHERE `validation_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ReportValidation" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `report_validation`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="primaryReportId != null"> AND `primary_report_id` = #{primaryReportId}</if>
+        <if test="relatedReportId != null"> AND `related_report_id` = #{relatedReportId}</if>
+        <if test="ruleCode != null"> AND `rule_code` = #{ruleCode}</if>
+        <if test="ruleName != null"> AND `rule_name` = #{ruleName}</if>
+        <if test="ruleLevel != null"> AND `rule_level` = #{ruleLevel}</if>
+        <if test="validationStatus != null"> AND `validation_status` = #{validationStatus}</if>
+        <if test="expectedAmount != null"> AND `expected_amount` = #{expectedAmount}</if>
+        <if test="actualAmount != null"> AND `actual_amount` = #{actualAmount}</if>
+        <if test="differenceAmount != null"> AND `difference_amount` = #{differenceAmount}</if>
+        <if test="message != null"> AND `message` = #{message}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ReportValidation" resultType="long">
+        SELECT COUNT(*)
+        FROM `report_validation`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="primaryReportId != null"> AND `primary_report_id` = #{primaryReportId}</if>
+        <if test="relatedReportId != null"> AND `related_report_id` = #{relatedReportId}</if>
+        <if test="ruleCode != null"> AND `rule_code` = #{ruleCode}</if>
+        <if test="ruleName != null"> AND `rule_name` = #{ruleName}</if>
+        <if test="ruleLevel != null"> AND `rule_level` = #{ruleLevel}</if>
+        <if test="validationStatus != null"> AND `validation_status` = #{validationStatus}</if>
+        <if test="expectedAmount != null"> AND `expected_amount` = #{expectedAmount}</if>
+        <if test="actualAmount != null"> AND `actual_amount` = #{actualAmount}</if>
+        <if test="differenceAmount != null"> AND `difference_amount` = #{differenceAmount}</if>
+        <if test="message != null"> AND `message` = #{message}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

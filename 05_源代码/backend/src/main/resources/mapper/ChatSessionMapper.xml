@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ChatSessionMapper">
+
+    <resultMap id="BaseResultMap" type="ChatSession">
+<result column="session_id" property="sessionId" jdbcType="NUMERIC"/>
+        <result column="session_no" property="sessionNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="report_id" property="reportId" jdbcType="NUMERIC"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="year_start" property="yearStart" jdbcType="NUMERIC"/>
+        <result column="year_end" property="yearEnd" jdbcType="NUMERIC"/>
+        <result column="is_saved" property="isSaved" jdbcType="NUMERIC"/>
+        <result column="message_count" property="messageCount" jdbcType="NUMERIC"/>
+        <result column="last_message_at" property="lastMessageAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `session_id`,
+        `session_no`,
+        `user_id`,
+        `company_id`,
+        `report_id`,
+        `title`,
+        `year_start`,
+        `year_end`,
+        `is_saved`,
+        `message_count`,
+        `last_message_at`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="ChatSession" useGeneratedKeys="true" keyProperty="sessionId">
+        INSERT INTO `chat_session`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sessionNo != null">`session_no`,</if>
+            <if test="userId != null">`user_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="reportId != null">`report_id`,</if>
+            <if test="title != null">`title`,</if>
+            <if test="yearStart != null">`year_start`,</if>
+            <if test="yearEnd != null">`year_end`,</if>
+            <if test="isSaved != null">`is_saved`,</if>
+            <if test="messageCount != null">`message_count`,</if>
+            <if test="lastMessageAt != null">`last_message_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="sessionNo != null">#{sessionNo},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="reportId != null">#{reportId},</if>
+            <if test="title != null">#{title},</if>
+            <if test="yearStart != null">#{yearStart},</if>
+            <if test="yearEnd != null">#{yearEnd},</if>
+            <if test="isSaved != null">#{isSaved},</if>
+            <if test="messageCount != null">#{messageCount},</if>
+            <if test="lastMessageAt != null">#{lastMessageAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ChatSession">
+        UPDATE `chat_session`
+        <set>
+        <if test="sessionNo != null">`session_no` = #{sessionNo},</if>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="reportId != null">`report_id` = #{reportId},</if>
+        <if test="title != null">`title` = #{title},</if>
+        <if test="yearStart != null">`year_start` = #{yearStart},</if>
+        <if test="yearEnd != null">`year_end` = #{yearEnd},</if>
+        <if test="isSaved != null">`is_saved` = #{isSaved},</if>
+        <if test="messageCount != null">`message_count` = #{messageCount},</if>
+        <if test="lastMessageAt != null">`last_message_at` = #{lastMessageAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `session_id` = #{sessionId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `chat_session` WHERE `session_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `chat_session`
+        WHERE `session_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ChatSession" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `chat_session`
+        <where>
+        <if test="sessionNo != null"> AND `session_no` = #{sessionNo}</if>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="isSaved != null"> AND `is_saved` = #{isSaved}</if>
+        <if test="messageCount != null"> AND `message_count` = #{messageCount}</if>
+        <if test="lastMessageAt != null"> AND `last_message_at` = #{lastMessageAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ChatSession" resultType="long">
+        SELECT COUNT(*)
+        FROM `chat_session`
+        <where>
+        <if test="sessionNo != null"> AND `session_no` = #{sessionNo}</if>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="isSaved != null"> AND `is_saved` = #{isSaved}</if>
+        <if test="messageCount != null"> AND `message_count` = #{messageCount}</if>
+        <if test="lastMessageAt != null"> AND `last_message_at` = #{lastMessageAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

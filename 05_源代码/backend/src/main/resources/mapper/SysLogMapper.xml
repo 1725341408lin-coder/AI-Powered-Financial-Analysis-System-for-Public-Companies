@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysLogMapper">
+
+    <resultMap id="BaseResultMap" type="SysLog">
+<result column="log_id" property="logId" jdbcType="NUMERIC"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="module_code" property="moduleCode" jdbcType="VARCHAR"/>
+        <result column="operation" property="operation" jdbcType="VARCHAR"/>
+        <result column="request_method" property="requestMethod" jdbcType="VARCHAR"/>
+        <result column="request_uri" property="requestUri" jdbcType="VARCHAR"/>
+        <result column="request_params" property="requestParams" jdbcType="VARCHAR"/>
+        <result column="biz_type" property="bizType" jdbcType="VARCHAR"/>
+        <result column="biz_id" property="bizId" jdbcType="VARCHAR"/>
+        <result column="old_value" property="oldValue" jdbcType="VARCHAR"/>
+        <result column="new_value" property="newValue" jdbcType="VARCHAR"/>
+        <result column="ip_address" property="ipAddress" jdbcType="VARCHAR"/>
+        <result column="user_agent" property="userAgent" jdbcType="VARCHAR"/>
+        <result column="result_status" property="resultStatus" jdbcType="VARCHAR"/>
+        <result column="error_message" property="errorMessage" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `log_id`,
+        `user_id`,
+        `module_code`,
+        `operation`,
+        `request_method`,
+        `request_uri`,
+        `request_params`,
+        `biz_type`,
+        `biz_id`,
+        `old_value`,
+        `new_value`,
+        `ip_address`,
+        `user_agent`,
+        `result_status`,
+        `error_message`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysLog" useGeneratedKeys="true" keyProperty="logId">
+        INSERT INTO `sys_log`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">`user_id`,</if>
+            <if test="moduleCode != null">`module_code`,</if>
+            <if test="operation != null">`operation`,</if>
+            <if test="requestMethod != null">`request_method`,</if>
+            <if test="requestUri != null">`request_uri`,</if>
+            <if test="requestParams != null">`request_params`,</if>
+            <if test="bizType != null">`biz_type`,</if>
+            <if test="bizId != null">`biz_id`,</if>
+            <if test="oldValue != null">`old_value`,</if>
+            <if test="newValue != null">`new_value`,</if>
+            <if test="ipAddress != null">`ip_address`,</if>
+            <if test="userAgent != null">`user_agent`,</if>
+            <if test="resultStatus != null">`result_status`,</if>
+            <if test="errorMessage != null">`error_message`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="moduleCode != null">#{moduleCode},</if>
+            <if test="operation != null">#{operation},</if>
+            <if test="requestMethod != null">#{requestMethod},</if>
+            <if test="requestUri != null">#{requestUri},</if>
+            <if test="requestParams != null">#{requestParams},</if>
+            <if test="bizType != null">#{bizType},</if>
+            <if test="bizId != null">#{bizId},</if>
+            <if test="oldValue != null">#{oldValue},</if>
+            <if test="newValue != null">#{newValue},</if>
+            <if test="ipAddress != null">#{ipAddress},</if>
+            <if test="userAgent != null">#{userAgent},</if>
+            <if test="resultStatus != null">#{resultStatus},</if>
+            <if test="errorMessage != null">#{errorMessage},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysLog">
+        UPDATE `sys_log`
+        <set>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="moduleCode != null">`module_code` = #{moduleCode},</if>
+        <if test="operation != null">`operation` = #{operation},</if>
+        <if test="requestMethod != null">`request_method` = #{requestMethod},</if>
+        <if test="requestUri != null">`request_uri` = #{requestUri},</if>
+        <if test="requestParams != null">`request_params` = #{requestParams},</if>
+        <if test="bizType != null">`biz_type` = #{bizType},</if>
+        <if test="bizId != null">`biz_id` = #{bizId},</if>
+        <if test="oldValue != null">`old_value` = #{oldValue},</if>
+        <if test="newValue != null">`new_value` = #{newValue},</if>
+        <if test="ipAddress != null">`ip_address` = #{ipAddress},</if>
+        <if test="userAgent != null">`user_agent` = #{userAgent},</if>
+        <if test="resultStatus != null">`result_status` = #{resultStatus},</if>
+        <if test="errorMessage != null">`error_message` = #{errorMessage},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `log_id` = #{logId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_log` WHERE `log_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_log`
+        WHERE `log_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysLog" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_log`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="moduleCode != null"> AND `module_code` = #{moduleCode}</if>
+        <if test="operation != null"> AND `operation` = #{operation}</if>
+        <if test="requestMethod != null"> AND `request_method` = #{requestMethod}</if>
+        <if test="requestUri != null"> AND `request_uri` = #{requestUri}</if>
+        <if test="requestParams != null"> AND `request_params` = #{requestParams}</if>
+        <if test="bizType != null"> AND `biz_type` = #{bizType}</if>
+        <if test="bizId != null"> AND `biz_id` = #{bizId}</if>
+        <if test="oldValue != null"> AND `old_value` = #{oldValue}</if>
+        <if test="newValue != null"> AND `new_value` = #{newValue}</if>
+        <if test="ipAddress != null"> AND `ip_address` = #{ipAddress}</if>
+        <if test="userAgent != null"> AND `user_agent` = #{userAgent}</if>
+        <if test="resultStatus != null"> AND `result_status` = #{resultStatus}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysLog" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_log`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="moduleCode != null"> AND `module_code` = #{moduleCode}</if>
+        <if test="operation != null"> AND `operation` = #{operation}</if>
+        <if test="requestMethod != null"> AND `request_method` = #{requestMethod}</if>
+        <if test="requestUri != null"> AND `request_uri` = #{requestUri}</if>
+        <if test="requestParams != null"> AND `request_params` = #{requestParams}</if>
+        <if test="bizType != null"> AND `biz_type` = #{bizType}</if>
+        <if test="bizId != null"> AND `biz_id` = #{bizId}</if>
+        <if test="oldValue != null"> AND `old_value` = #{oldValue}</if>
+        <if test="newValue != null"> AND `new_value` = #{newValue}</if>
+        <if test="ipAddress != null"> AND `ip_address` = #{ipAddress}</if>
+        <if test="userAgent != null"> AND `user_agent` = #{userAgent}</if>
+        <if test="resultStatus != null"> AND `result_status` = #{resultStatus}</if>
+        <if test="errorMessage != null"> AND `error_message` = #{errorMessage}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

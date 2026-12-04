@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.FinancialReportMapper">
+
+    <resultMap id="BaseResultMap" type="FinancialReport">
+<result column="report_id" property="reportId" jdbcType="NUMERIC"/>
+        <result column="batch_id" property="batchId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="report_date" property="reportDate" jdbcType="DATE"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="report_type" property="reportType" jdbcType="VARCHAR"/>
+        <result column="statement_type" property="statementType" jdbcType="VARCHAR"/>
+        <result column="report_scope" property="reportScope" jdbcType="VARCHAR"/>
+        <result column="value_basis" property="valueBasis" jdbcType="VARCHAR"/>
+        <result column="data_status" property="dataStatus" jdbcType="NUMERIC"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="source_file_name" property="sourceFileName" jdbcType="VARCHAR"/>
+        <result column="source_file_path" property="sourceFilePath" jdbcType="VARCHAR"/>
+        <result column="source_file_hash" property="sourceFileHash" jdbcType="VARCHAR"/>
+        <result column="version_no" property="versionNo" jdbcType="NUMERIC"/>
+        <result column="imported_by" property="importedBy" jdbcType="NUMERIC"/>
+        <result column="archived_at" property="archivedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `report_id`,
+        `batch_id`,
+        `company_id`,
+        `report_date`,
+        `report_year`,
+        `report_type`,
+        `statement_type`,
+        `report_scope`,
+        `value_basis`,
+        `data_status`,
+        `unit`,
+        `source_file_name`,
+        `source_file_path`,
+        `source_file_hash`,
+        `version_no`,
+        `imported_by`,
+        `archived_at`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="FinancialReport" useGeneratedKeys="true" keyProperty="reportId">
+        INSERT INTO `financial_report`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">`batch_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="reportDate != null">`report_date`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="reportType != null">`report_type`,</if>
+            <if test="statementType != null">`statement_type`,</if>
+            <if test="reportScope != null">`report_scope`,</if>
+            <if test="valueBasis != null">`value_basis`,</if>
+            <if test="dataStatus != null">`data_status`,</if>
+            <if test="unit != null">`unit`,</if>
+            <if test="sourceFileName != null">`source_file_name`,</if>
+            <if test="sourceFilePath != null">`source_file_path`,</if>
+            <if test="sourceFileHash != null">`source_file_hash`,</if>
+            <if test="versionNo != null">`version_no`,</if>
+            <if test="importedBy != null">`imported_by`,</if>
+            <if test="archivedAt != null">`archived_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="reportDate != null">#{reportDate},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="reportType != null">#{reportType},</if>
+            <if test="statementType != null">#{statementType},</if>
+            <if test="reportScope != null">#{reportScope},</if>
+            <if test="valueBasis != null">#{valueBasis},</if>
+            <if test="dataStatus != null">#{dataStatus},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="sourceFileName != null">#{sourceFileName},</if>
+            <if test="sourceFilePath != null">#{sourceFilePath},</if>
+            <if test="sourceFileHash != null">#{sourceFileHash},</if>
+            <if test="versionNo != null">#{versionNo},</if>
+            <if test="importedBy != null">#{importedBy},</if>
+            <if test="archivedAt != null">#{archivedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="FinancialReport">
+        UPDATE `financial_report`
+        <set>
+        <if test="batchId != null">`batch_id` = #{batchId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="reportDate != null">`report_date` = #{reportDate},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="reportType != null">`report_type` = #{reportType},</if>
+        <if test="statementType != null">`statement_type` = #{statementType},</if>
+        <if test="reportScope != null">`report_scope` = #{reportScope},</if>
+        <if test="valueBasis != null">`value_basis` = #{valueBasis},</if>
+        <if test="dataStatus != null">`data_status` = #{dataStatus},</if>
+        <if test="unit != null">`unit` = #{unit},</if>
+        <if test="sourceFileName != null">`source_file_name` = #{sourceFileName},</if>
+        <if test="sourceFilePath != null">`source_file_path` = #{sourceFilePath},</if>
+        <if test="sourceFileHash != null">`source_file_hash` = #{sourceFileHash},</if>
+        <if test="versionNo != null">`version_no` = #{versionNo},</if>
+        <if test="importedBy != null">`imported_by` = #{importedBy},</if>
+        <if test="archivedAt != null">`archived_at` = #{archivedAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `report_id` = #{reportId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `financial_report` WHERE `report_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `financial_report`
+        WHERE `report_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="FinancialReport" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `financial_report`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="reportType != null"> AND `report_type` = #{reportType}</if>
+        <if test="statementType != null"> AND `statement_type` = #{statementType}</if>
+        <if test="reportScope != null"> AND `report_scope` = #{reportScope}</if>
+        <if test="valueBasis != null"> AND `value_basis` = #{valueBasis}</if>
+        <if test="dataStatus != null"> AND `data_status` = #{dataStatus}</if>
+        <if test="unit != null"> AND `unit` = #{unit}</if>
+        <if test="sourceFileName != null"> AND `source_file_name` = #{sourceFileName}</if>
+        <if test="sourceFilePath != null"> AND `source_file_path` = #{sourceFilePath}</if>
+        <if test="sourceFileHash != null"> AND `source_file_hash` = #{sourceFileHash}</if>
+        <if test="versionNo != null"> AND `version_no` = #{versionNo}</if>
+        <if test="importedBy != null"> AND `imported_by` = #{importedBy}</if>
+        <if test="archivedAt != null"> AND `archived_at` = #{archivedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="FinancialReport" resultType="long">
+        SELECT COUNT(*)
+        FROM `financial_report`
+        <where>
+        <if test="batchId != null"> AND `batch_id` = #{batchId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportDate != null"> AND `report_date` = #{reportDate}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="reportType != null"> AND `report_type` = #{reportType}</if>
+        <if test="statementType != null"> AND `statement_type` = #{statementType}</if>
+        <if test="reportScope != null"> AND `report_scope` = #{reportScope}</if>
+        <if test="valueBasis != null"> AND `value_basis` = #{valueBasis}</if>
+        <if test="dataStatus != null"> AND `data_status` = #{dataStatus}</if>
+        <if test="unit != null"> AND `unit` = #{unit}</if>
+        <if test="sourceFileName != null"> AND `source_file_name` = #{sourceFileName}</if>
+        <if test="sourceFilePath != null"> AND `source_file_path` = #{sourceFilePath}</if>
+        <if test="sourceFileHash != null"> AND `source_file_hash` = #{sourceFileHash}</if>
+        <if test="versionNo != null"> AND `version_no` = #{versionNo}</if>
+        <if test="importedBy != null"> AND `imported_by` = #{importedBy}</if>
+        <if test="archivedAt != null"> AND `archived_at` = #{archivedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

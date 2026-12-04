@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ChatSourceMapper">
+
+    <resultMap id="BaseResultMap" type="ChatSource">
+<result column="source_id" property="sourceId" jdbcType="NUMERIC"/>
+        <result column="message_id" property="messageId" jdbcType="NUMERIC"/>
+        <result column="source_type" property="sourceType" jdbcType="VARCHAR"/>
+        <result column="report_id" property="reportId" jdbcType="NUMERIC"/>
+        <result column="report_item_id" property="reportItemId" jdbcType="NUMERIC"/>
+        <result column="indicator_id" property="indicatorId" jdbcType="NUMERIC"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="source_label" property="sourceLabel" jdbcType="VARCHAR"/>
+        <result column="source_excerpt" property="sourceExcerpt" jdbcType="VARCHAR"/>
+        <result column="locator" property="locator" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `source_id`,
+        `message_id`,
+        `source_type`,
+        `report_id`,
+        `report_item_id`,
+        `indicator_id`,
+        `report_year`,
+        `source_label`,
+        `source_excerpt`,
+        `locator`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="ChatSource" useGeneratedKeys="true" keyProperty="sourceId">
+        INSERT INTO `chat_source`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="messageId != null">`message_id`,</if>
+            <if test="sourceType != null">`source_type`,</if>
+            <if test="reportId != null">`report_id`,</if>
+            <if test="reportItemId != null">`report_item_id`,</if>
+            <if test="indicatorId != null">`indicator_id`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="sourceLabel != null">`source_label`,</if>
+            <if test="sourceExcerpt != null">`source_excerpt`,</if>
+            <if test="locator != null">`locator`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="messageId != null">#{messageId},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="reportId != null">#{reportId},</if>
+            <if test="reportItemId != null">#{reportItemId},</if>
+            <if test="indicatorId != null">#{indicatorId},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="sourceLabel != null">#{sourceLabel},</if>
+            <if test="sourceExcerpt != null">#{sourceExcerpt},</if>
+            <if test="locator != null">#{locator},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ChatSource">
+        UPDATE `chat_source`
+        <set>
+        <if test="messageId != null">`message_id` = #{messageId},</if>
+        <if test="sourceType != null">`source_type` = #{sourceType},</if>
+        <if test="reportId != null">`report_id` = #{reportId},</if>
+        <if test="reportItemId != null">`report_item_id` = #{reportItemId},</if>
+        <if test="indicatorId != null">`indicator_id` = #{indicatorId},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="sourceLabel != null">`source_label` = #{sourceLabel},</if>
+        <if test="sourceExcerpt != null">`source_excerpt` = #{sourceExcerpt},</if>
+        <if test="locator != null">`locator` = #{locator},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `source_id` = #{sourceId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `chat_source` WHERE `source_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `chat_source`
+        WHERE `source_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ChatSource" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `chat_source`
+        <where>
+        <if test="messageId != null"> AND `message_id` = #{messageId}</if>
+        <if test="sourceType != null"> AND `source_type` = #{sourceType}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="reportItemId != null"> AND `report_item_id` = #{reportItemId}</if>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="sourceLabel != null"> AND `source_label` = #{sourceLabel}</if>
+        <if test="sourceExcerpt != null"> AND `source_excerpt` = #{sourceExcerpt}</if>
+        <if test="locator != null"> AND `locator` = #{locator}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ChatSource" resultType="long">
+        SELECT COUNT(*)
+        FROM `chat_source`
+        <where>
+        <if test="messageId != null"> AND `message_id` = #{messageId}</if>
+        <if test="sourceType != null"> AND `source_type` = #{sourceType}</if>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="reportItemId != null"> AND `report_item_id` = #{reportItemId}</if>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="sourceLabel != null"> AND `source_label` = #{sourceLabel}</if>
+        <if test="sourceExcerpt != null"> AND `source_excerpt` = #{sourceExcerpt}</if>
+        <if test="locator != null"> AND `locator` = #{locator}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

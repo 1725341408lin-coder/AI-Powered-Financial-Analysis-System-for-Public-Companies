@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.NotificationMapper">
+
+    <resultMap id="BaseResultMap" type="Notification">
+<result column="notification_id" property="notificationId" jdbcType="NUMERIC"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="alert_id" property="alertId" jdbcType="NUMERIC"/>
+        <result column="announcement_id" property="announcementId" jdbcType="NUMERIC"/>
+        <result column="notification_type" property="notificationType" jdbcType="VARCHAR"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="related_url" property="relatedUrl" jdbcType="VARCHAR"/>
+        <result column="is_read" property="isRead" jdbcType="NUMERIC"/>
+        <result column="read_at" property="readAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `notification_id`,
+        `user_id`,
+        `alert_id`,
+        `announcement_id`,
+        `notification_type`,
+        `title`,
+        `content`,
+        `related_url`,
+        `is_read`,
+        `read_at`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="Notification" useGeneratedKeys="true" keyProperty="notificationId">
+        INSERT INTO `notification`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">`user_id`,</if>
+            <if test="alertId != null">`alert_id`,</if>
+            <if test="announcementId != null">`announcement_id`,</if>
+            <if test="notificationType != null">`notification_type`,</if>
+            <if test="title != null">`title`,</if>
+            <if test="content != null">`content`,</if>
+            <if test="relatedUrl != null">`related_url`,</if>
+            <if test="isRead != null">`is_read`,</if>
+            <if test="readAt != null">`read_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="alertId != null">#{alertId},</if>
+            <if test="announcementId != null">#{announcementId},</if>
+            <if test="notificationType != null">#{notificationType},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="relatedUrl != null">#{relatedUrl},</if>
+            <if test="isRead != null">#{isRead},</if>
+            <if test="readAt != null">#{readAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="Notification">
+        UPDATE `notification`
+        <set>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="alertId != null">`alert_id` = #{alertId},</if>
+        <if test="announcementId != null">`announcement_id` = #{announcementId},</if>
+        <if test="notificationType != null">`notification_type` = #{notificationType},</if>
+        <if test="title != null">`title` = #{title},</if>
+        <if test="content != null">`content` = #{content},</if>
+        <if test="relatedUrl != null">`related_url` = #{relatedUrl},</if>
+        <if test="isRead != null">`is_read` = #{isRead},</if>
+        <if test="readAt != null">`read_at` = #{readAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `notification_id` = #{notificationId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `notification` WHERE `notification_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `notification`
+        WHERE `notification_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="Notification" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `notification`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="alertId != null"> AND `alert_id` = #{alertId}</if>
+        <if test="announcementId != null"> AND `announcement_id` = #{announcementId}</if>
+        <if test="notificationType != null"> AND `notification_type` = #{notificationType}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="content != null"> AND `content` = #{content}</if>
+        <if test="relatedUrl != null"> AND `related_url` = #{relatedUrl}</if>
+        <if test="isRead != null"> AND `is_read` = #{isRead}</if>
+        <if test="readAt != null"> AND `read_at` = #{readAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="Notification" resultType="long">
+        SELECT COUNT(*)
+        FROM `notification`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="alertId != null"> AND `alert_id` = #{alertId}</if>
+        <if test="announcementId != null"> AND `announcement_id` = #{announcementId}</if>
+        <if test="notificationType != null"> AND `notification_type` = #{notificationType}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="content != null"> AND `content` = #{content}</if>
+        <if test="relatedUrl != null"> AND `related_url` = #{relatedUrl}</if>
+        <if test="isRead != null"> AND `is_read` = #{isRead}</if>
+        <if test="readAt != null"> AND `read_at` = #{readAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.CompanyInfoMapper">
+
+    <resultMap id="BaseResultMap" type="CompanyInfo">
+<result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="stock_code" property="stockCode" jdbcType="VARCHAR"/>
+        <result column="company_name" property="companyName" jdbcType="VARCHAR"/>
+        <result column="industry_code" property="industryCode" jdbcType="VARCHAR"/>
+        <result column="industry_name" property="industryName" jdbcType="VARCHAR"/>
+        <result column="listing_board" property="listingBoard" jdbcType="VARCHAR"/>
+        <result column="listing_date" property="listingDate" jdbcType="DATE"/>
+        <result column="registered_address" property="registeredAddress" jdbcType="VARCHAR"/>
+        <result column="main_business" property="mainBusiness" jdbcType="VARCHAR"/>
+        <result column="report_cycle" property="reportCycle" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="NUMERIC"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `company_id`,
+        `stock_code`,
+        `company_name`,
+        `industry_code`,
+        `industry_name`,
+        `listing_board`,
+        `listing_date`,
+        `registered_address`,
+        `main_business`,
+        `report_cycle`,
+        `status`,
+        `remark`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="CompanyInfo" useGeneratedKeys="true" keyProperty="companyId">
+        INSERT INTO `company_info`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="stockCode != null">`stock_code`,</if>
+            <if test="companyName != null">`company_name`,</if>
+            <if test="industryCode != null">`industry_code`,</if>
+            <if test="industryName != null">`industry_name`,</if>
+            <if test="listingBoard != null">`listing_board`,</if>
+            <if test="listingDate != null">`listing_date`,</if>
+            <if test="registeredAddress != null">`registered_address`,</if>
+            <if test="mainBusiness != null">`main_business`,</if>
+            <if test="reportCycle != null">`report_cycle`,</if>
+            <if test="status != null">`status`,</if>
+            <if test="remark != null">`remark`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="stockCode != null">#{stockCode},</if>
+            <if test="companyName != null">#{companyName},</if>
+            <if test="industryCode != null">#{industryCode},</if>
+            <if test="industryName != null">#{industryName},</if>
+            <if test="listingBoard != null">#{listingBoard},</if>
+            <if test="listingDate != null">#{listingDate},</if>
+            <if test="registeredAddress != null">#{registeredAddress},</if>
+            <if test="mainBusiness != null">#{mainBusiness},</if>
+            <if test="reportCycle != null">#{reportCycle},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="CompanyInfo">
+        UPDATE `company_info`
+        <set>
+        <if test="stockCode != null">`stock_code` = #{stockCode},</if>
+        <if test="companyName != null">`company_name` = #{companyName},</if>
+        <if test="industryCode != null">`industry_code` = #{industryCode},</if>
+        <if test="industryName != null">`industry_name` = #{industryName},</if>
+        <if test="listingBoard != null">`listing_board` = #{listingBoard},</if>
+        <if test="listingDate != null">`listing_date` = #{listingDate},</if>
+        <if test="registeredAddress != null">`registered_address` = #{registeredAddress},</if>
+        <if test="mainBusiness != null">`main_business` = #{mainBusiness},</if>
+        <if test="reportCycle != null">`report_cycle` = #{reportCycle},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="remark != null">`remark` = #{remark},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `company_id` = #{companyId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `company_info` WHERE `company_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `company_info`
+        WHERE `company_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="CompanyInfo" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `company_info`
+        <where>
+        <if test="stockCode != null"> AND `stock_code` = #{stockCode}</if>
+        <if test="companyName != null"> AND `company_name` = #{companyName}</if>
+        <if test="industryCode != null"> AND `industry_code` = #{industryCode}</if>
+        <if test="industryName != null"> AND `industry_name` = #{industryName}</if>
+        <if test="listingBoard != null"> AND `listing_board` = #{listingBoard}</if>
+        <if test="listingDate != null"> AND `listing_date` = #{listingDate}</if>
+        <if test="registeredAddress != null"> AND `registered_address` = #{registeredAddress}</if>
+        <if test="mainBusiness != null"> AND `main_business` = #{mainBusiness}</if>
+        <if test="reportCycle != null"> AND `report_cycle` = #{reportCycle}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="remark != null"> AND `remark` = #{remark}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="CompanyInfo" resultType="long">
+        SELECT COUNT(*)
+        FROM `company_info`
+        <where>
+        <if test="stockCode != null"> AND `stock_code` = #{stockCode}</if>
+        <if test="companyName != null"> AND `company_name` = #{companyName}</if>
+        <if test="industryCode != null"> AND `industry_code` = #{industryCode}</if>
+        <if test="industryName != null"> AND `industry_name` = #{industryName}</if>
+        <if test="listingBoard != null"> AND `listing_board` = #{listingBoard}</if>
+        <if test="listingDate != null"> AND `listing_date` = #{listingDate}</if>
+        <if test="registeredAddress != null"> AND `registered_address` = #{registeredAddress}</if>
+        <if test="mainBusiness != null"> AND `main_business` = #{mainBusiness}</if>
+        <if test="reportCycle != null"> AND `report_cycle` = #{reportCycle}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="remark != null"> AND `remark` = #{remark}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

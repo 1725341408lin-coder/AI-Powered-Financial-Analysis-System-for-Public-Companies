@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.ReportItemMapper">
+
+    <resultMap id="BaseResultMap" type="ReportItem">
+<result column="item_id" property="itemId" jdbcType="NUMERIC"/>
+        <result column="report_id" property="reportId" jdbcType="NUMERIC"/>
+        <result column="item_def_id" property="itemDefId" jdbcType="NUMERIC"/>
+        <result column="item_code" property="itemCode" jdbcType="VARCHAR"/>
+        <result column="item_name" property="itemName" jdbcType="VARCHAR"/>
+        <result column="parent_code" property="parentCode" jdbcType="VARCHAR"/>
+        <result column="item_level" property="itemLevel" jdbcType="NUMERIC"/>
+        <result column="amount" property="amount" jdbcType="DECIMAL"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="source_row_no" property="sourceRowNo" jdbcType="NUMERIC"/>
+        <result column="source_column_no" property="sourceColumnNo" jdbcType="NUMERIC"/>
+        <result column="source" property="source" jdbcType="VARCHAR"/>
+        <result column="quality_status" property="qualityStatus" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `item_id`,
+        `report_id`,
+        `item_def_id`,
+        `item_code`,
+        `item_name`,
+        `parent_code`,
+        `item_level`,
+        `amount`,
+        `unit`,
+        `report_year`,
+        `source_row_no`,
+        `source_column_no`,
+        `source`,
+        `quality_status`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="ReportItem" useGeneratedKeys="true" keyProperty="itemId">
+        INSERT INTO `report_item`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportId != null">`report_id`,</if>
+            <if test="itemDefId != null">`item_def_id`,</if>
+            <if test="itemCode != null">`item_code`,</if>
+            <if test="itemName != null">`item_name`,</if>
+            <if test="parentCode != null">`parent_code`,</if>
+            <if test="itemLevel != null">`item_level`,</if>
+            <if test="amount != null">`amount`,</if>
+            <if test="unit != null">`unit`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="sourceRowNo != null">`source_row_no`,</if>
+            <if test="sourceColumnNo != null">`source_column_no`,</if>
+            <if test="source != null">`source`,</if>
+            <if test="qualityStatus != null">`quality_status`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="reportId != null">#{reportId},</if>
+            <if test="itemDefId != null">#{itemDefId},</if>
+            <if test="itemCode != null">#{itemCode},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="parentCode != null">#{parentCode},</if>
+            <if test="itemLevel != null">#{itemLevel},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="sourceRowNo != null">#{sourceRowNo},</if>
+            <if test="sourceColumnNo != null">#{sourceColumnNo},</if>
+            <if test="source != null">#{source},</if>
+            <if test="qualityStatus != null">#{qualityStatus},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="ReportItem">
+        UPDATE `report_item`
+        <set>
+        <if test="reportId != null">`report_id` = #{reportId},</if>
+        <if test="itemDefId != null">`item_def_id` = #{itemDefId},</if>
+        <if test="itemCode != null">`item_code` = #{itemCode},</if>
+        <if test="itemName != null">`item_name` = #{itemName},</if>
+        <if test="parentCode != null">`parent_code` = #{parentCode},</if>
+        <if test="itemLevel != null">`item_level` = #{itemLevel},</if>
+        <if test="amount != null">`amount` = #{amount},</if>
+        <if test="unit != null">`unit` = #{unit},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="sourceRowNo != null">`source_row_no` = #{sourceRowNo},</if>
+        <if test="sourceColumnNo != null">`source_column_no` = #{sourceColumnNo},</if>
+        <if test="source != null">`source` = #{source},</if>
+        <if test="qualityStatus != null">`quality_status` = #{qualityStatus},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `item_id` = #{itemId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `report_item` WHERE `item_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `report_item`
+        WHERE `item_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="ReportItem" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `report_item`
+        <where>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="itemDefId != null"> AND `item_def_id` = #{itemDefId}</if>
+        <if test="itemCode != null"> AND `item_code` = #{itemCode}</if>
+        <if test="itemName != null"> AND `item_name` = #{itemName}</if>
+        <if test="parentCode != null"> AND `parent_code` = #{parentCode}</if>
+        <if test="itemLevel != null"> AND `item_level` = #{itemLevel}</if>
+        <if test="amount != null"> AND `amount` = #{amount}</if>
+        <if test="unit != null"> AND `unit` = #{unit}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="sourceColumnNo != null"> AND `source_column_no` = #{sourceColumnNo}</if>
+        <if test="source != null"> AND `source` = #{source}</if>
+        <if test="qualityStatus != null"> AND `quality_status` = #{qualityStatus}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="ReportItem" resultType="long">
+        SELECT COUNT(*)
+        FROM `report_item`
+        <where>
+        <if test="reportId != null"> AND `report_id` = #{reportId}</if>
+        <if test="itemDefId != null"> AND `item_def_id` = #{itemDefId}</if>
+        <if test="itemCode != null"> AND `item_code` = #{itemCode}</if>
+        <if test="itemName != null"> AND `item_name` = #{itemName}</if>
+        <if test="parentCode != null"> AND `parent_code` = #{parentCode}</if>
+        <if test="itemLevel != null"> AND `item_level` = #{itemLevel}</if>
+        <if test="amount != null"> AND `amount` = #{amount}</if>
+        <if test="unit != null"> AND `unit` = #{unit}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="sourceColumnNo != null"> AND `source_column_no` = #{sourceColumnNo}</if>
+        <if test="source != null"> AND `source` = #{source}</if>
+        <if test="qualityStatus != null"> AND `quality_status` = #{qualityStatus}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

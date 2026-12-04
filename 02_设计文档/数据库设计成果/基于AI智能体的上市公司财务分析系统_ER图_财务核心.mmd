@@ -1,0 +1,120 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DCE6F1","primaryTextColor":"#1F2937","primaryBorderColor":"#1F4E79","lineColor":"#2E7D5B","fontFamily":"Microsoft YaHei, Arial","fontSize":"14px"},"er":{"diagramPadding":30}}}%%
+erDiagram
+  sys_user {
+    BIGINT user_id PK "用户主键"
+    VARCHAR username UK "登录账号"
+    VARCHAR role_code FK "角色编码"
+    TINYINT status "状态：1正常，0停用"
+  }
+  company_info {
+    BIGINT company_id PK "公司主键"
+    VARCHAR stock_code UK "证券代码"
+    VARCHAR company_name "公司名称"
+    TINYINT status "状态：1正常，0停用"
+  }
+  company_year_scope {
+    BIGINT scope_id PK "覆盖范围主键"
+    BIGINT company_id FK "公司主键"
+    SMALLINT report_year "覆盖年度"
+  }
+  sys_param {
+    BIGINT param_id PK "参数主键"
+    VARCHAR param_key UK "参数编码"
+    TEXT param_value "参数值"
+    BIGINT updated_by FK "最近修改人"
+  }
+  import_batch {
+    BIGINT batch_id PK "导入批次主键"
+    VARCHAR batch_no UK "导入批次编号"
+    BIGINT company_id FK "公司主键"
+    SMALLINT report_year "导入年度"
+    BIGINT operator_id FK "操作人"
+    VARCHAR status "状态：PENDING/PARSING/PARTIAL_SUCCESS/SUCCESS/FAILED"
+  }
+  financial_report {
+    BIGINT report_id PK "报告主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "报告截止日期"
+    SMALLINT report_year "报告年度"
+    VARCHAR report_type "期间类型：Q1/H1/Q3/ANNUAL"
+    VARCHAR statement_type "报表类型：BS资产负债表/IS利润表/CF现金流量表"
+    VARCHAR report_scope "报表口径：UNKNOWN/CONSOLIDATED/PARENT"
+    VARCHAR value_basis "数值口径：POINT时点/CUMULATIVE累计"
+    TINYINT data_status "数据状态：0草稿，1已归档"
+    VARCHAR unit "默认金额单位"
+    BIGINT imported_by FK "导入人"
+  }
+  import_error {
+    BIGINT error_id PK "错误主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT report_id FK "关联报告"
+    INT source_row_no "源文件行号，标题行可为0"
+    SMALLINT source_column_no "源数据列号，B列为2"
+  }
+  report_validation {
+    BIGINT validation_id PK "校验结果主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "校验报告日期"
+    BIGINT primary_report_id FK "主报告"
+    BIGINT related_report_id FK "关联报告"
+  }
+  statement_item_def {
+    BIGINT item_def_id PK "科目定义主键"
+    VARCHAR statement_type "适用报表：BS/IS/CF"
+    VARCHAR item_code "标准科目编码"
+    VARCHAR item_name "标准科目名称"
+    INT source_row_no "源模板行号"
+    TINYINT status "状态：1启用，0停用"
+  }
+  report_item {
+    BIGINT item_id PK "科目明细主键"
+    BIGINT report_id FK "关联报告"
+    BIGINT item_def_id FK "标准科目定义"
+    VARCHAR item_code "科目编码快照"
+    VARCHAR item_name "科目名称快照"
+    DECIMAL amount "原始金额或每股数值，空白保持NULL"
+    VARCHAR unit "金额单位或元/股"
+    SMALLINT report_year "报告年度"
+    INT source_row_no "源文件行号"
+    SMALLINT source_column_no "源数据列号，B列为2"
+  }
+  financial_indicator {
+    BIGINT indicator_id PK "指标主键"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "指标对应报告日期"
+    SMALLINT report_year "报告年度"
+    VARCHAR report_type "期间类型：Q1/H1/Q3/ANNUAL"
+    VARCHAR report_scope "报表口径"
+    VARCHAR indicator_code "指标编码"
+    VARCHAR indicator_name "指标名称"
+    DECIMAL indicator_value "指标值，无法计算时为NULL"
+    VARCHAR unit "单位：%、倍、次等"
+  }
+  indicator_alert {
+    BIGINT alert_id PK "预警主键"
+    BIGINT indicator_id FK "财务指标"
+    BIGINT param_id FK "阈值参数"
+    VARCHAR alert_status "状态：PENDING/ACKNOWLEDGED/RESOLVED"
+    BIGINT handled_by FK "处理人"
+  }
+  company_info ||--o{ company_year_scope : "company_id"
+  sys_user ||--o{ sys_param : "updated_by"
+  company_info ||--o{ import_batch : "company_id"
+  sys_user ||--o{ import_batch : "operator_id"
+  import_batch ||--o{ financial_report : "batch_id"
+  company_info ||--o{ financial_report : "company_id"
+  sys_user ||--o{ financial_report : "imported_by"
+  import_batch ||--o{ import_error : "batch_id"
+  financial_report ||--o{ import_error : "report_id"
+  import_batch ||--o{ report_validation : "batch_id"
+  company_info ||--o{ report_validation : "company_id"
+  financial_report ||--o{ report_validation : "primary_report_id"
+  financial_report ||--o{ report_validation : "related_report_id"
+  financial_report ||--o{ report_item : "report_id"
+  statement_item_def ||--o{ report_item : "item_def_id"
+  company_info ||--o{ financial_indicator : "company_id"
+  financial_indicator ||--o{ indicator_alert : "indicator_id"
+  sys_param ||--o{ indicator_alert : "param_id"
+  sys_user ||--o{ indicator_alert : "handled_by"

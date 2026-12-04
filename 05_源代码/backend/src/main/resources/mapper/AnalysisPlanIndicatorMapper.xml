@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.AnalysisPlanIndicatorMapper">
+
+    <resultMap id="BaseResultMap" type="AnalysisPlanIndicator">
+<result column="plan_item_id" property="planItemId" jdbcType="NUMERIC"/>
+        <result column="plan_id" property="planId" jdbcType="NUMERIC"/>
+        <result column="indicator_code" property="indicatorCode" jdbcType="VARCHAR"/>
+        <result column="display_order" property="displayOrder" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `plan_item_id`,
+        `plan_id`,
+        `indicator_code`,
+        `display_order`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="AnalysisPlanIndicator" useGeneratedKeys="true" keyProperty="planItemId">
+        INSERT INTO `analysis_plan_indicator`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="planId != null">`plan_id`,</if>
+            <if test="indicatorCode != null">`indicator_code`,</if>
+            <if test="displayOrder != null">`display_order`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="planId != null">#{planId},</if>
+            <if test="indicatorCode != null">#{indicatorCode},</if>
+            <if test="displayOrder != null">#{displayOrder},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="AnalysisPlanIndicator">
+        UPDATE `analysis_plan_indicator`
+        <set>
+        <if test="planId != null">`plan_id` = #{planId},</if>
+        <if test="indicatorCode != null">`indicator_code` = #{indicatorCode},</if>
+        <if test="displayOrder != null">`display_order` = #{displayOrder},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `plan_item_id` = #{planItemId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `analysis_plan_indicator` WHERE `plan_item_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_plan_indicator`
+        WHERE `plan_item_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="AnalysisPlanIndicator" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_plan_indicator`
+        <where>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="indicatorCode != null"> AND `indicator_code` = #{indicatorCode}</if>
+        <if test="displayOrder != null"> AND `display_order` = #{displayOrder}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="AnalysisPlanIndicator" resultType="long">
+        SELECT COUNT(*)
+        FROM `analysis_plan_indicator`
+        <where>
+        <if test="planId != null"> AND `plan_id` = #{planId}</if>
+        <if test="indicatorCode != null"> AND `indicator_code` = #{indicatorCode}</if>
+        <if test="displayOrder != null"> AND `display_order` = #{displayOrder}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.StatementItemDefMapper">
+
+    <resultMap id="BaseResultMap" type="StatementItemDef">
+<result column="item_def_id" property="itemDefId" jdbcType="NUMERIC"/>
+        <result column="statement_type" property="statementType" jdbcType="VARCHAR"/>
+        <result column="item_code" property="itemCode" jdbcType="VARCHAR"/>
+        <result column="item_name" property="itemName" jdbcType="VARCHAR"/>
+        <result column="parent_code" property="parentCode" jdbcType="VARCHAR"/>
+        <result column="item_level" property="itemLevel" jdbcType="NUMERIC"/>
+        <result column="section_name" property="sectionName" jdbcType="VARCHAR"/>
+        <result column="source_row_no" property="sourceRowNo" jdbcType="NUMERIC"/>
+        <result column="display_order" property="displayOrder" jdbcType="NUMERIC"/>
+        <result column="default_unit" property="defaultUnit" jdbcType="VARCHAR"/>
+        <result column="value_semantics" property="valueSemantics" jdbcType="VARCHAR"/>
+        <result column="is_section" property="isSection" jdbcType="NUMERIC"/>
+        <result column="is_total" property="isTotal" jdbcType="NUMERIC"/>
+        <result column="status" property="status" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `item_def_id`,
+        `statement_type`,
+        `item_code`,
+        `item_name`,
+        `parent_code`,
+        `item_level`,
+        `section_name`,
+        `source_row_no`,
+        `display_order`,
+        `default_unit`,
+        `value_semantics`,
+        `is_section`,
+        `is_total`,
+        `status`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="StatementItemDef" useGeneratedKeys="true" keyProperty="itemDefId">
+        INSERT INTO `statement_item_def`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="statementType != null">`statement_type`,</if>
+            <if test="itemCode != null">`item_code`,</if>
+            <if test="itemName != null">`item_name`,</if>
+            <if test="parentCode != null">`parent_code`,</if>
+            <if test="itemLevel != null">`item_level`,</if>
+            <if test="sectionName != null">`section_name`,</if>
+            <if test="sourceRowNo != null">`source_row_no`,</if>
+            <if test="displayOrder != null">`display_order`,</if>
+            <if test="defaultUnit != null">`default_unit`,</if>
+            <if test="valueSemantics != null">`value_semantics`,</if>
+            <if test="isSection != null">`is_section`,</if>
+            <if test="isTotal != null">`is_total`,</if>
+            <if test="status != null">`status`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="statementType != null">#{statementType},</if>
+            <if test="itemCode != null">#{itemCode},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="parentCode != null">#{parentCode},</if>
+            <if test="itemLevel != null">#{itemLevel},</if>
+            <if test="sectionName != null">#{sectionName},</if>
+            <if test="sourceRowNo != null">#{sourceRowNo},</if>
+            <if test="displayOrder != null">#{displayOrder},</if>
+            <if test="defaultUnit != null">#{defaultUnit},</if>
+            <if test="valueSemantics != null">#{valueSemantics},</if>
+            <if test="isSection != null">#{isSection},</if>
+            <if test="isTotal != null">#{isTotal},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="StatementItemDef">
+        UPDATE `statement_item_def`
+        <set>
+        <if test="statementType != null">`statement_type` = #{statementType},</if>
+        <if test="itemCode != null">`item_code` = #{itemCode},</if>
+        <if test="itemName != null">`item_name` = #{itemName},</if>
+        <if test="parentCode != null">`parent_code` = #{parentCode},</if>
+        <if test="itemLevel != null">`item_level` = #{itemLevel},</if>
+        <if test="sectionName != null">`section_name` = #{sectionName},</if>
+        <if test="sourceRowNo != null">`source_row_no` = #{sourceRowNo},</if>
+        <if test="displayOrder != null">`display_order` = #{displayOrder},</if>
+        <if test="defaultUnit != null">`default_unit` = #{defaultUnit},</if>
+        <if test="valueSemantics != null">`value_semantics` = #{valueSemantics},</if>
+        <if test="isSection != null">`is_section` = #{isSection},</if>
+        <if test="isTotal != null">`is_total` = #{isTotal},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `item_def_id` = #{itemDefId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `statement_item_def` WHERE `item_def_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `statement_item_def`
+        WHERE `item_def_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="StatementItemDef" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `statement_item_def`
+        <where>
+        <if test="statementType != null"> AND `statement_type` = #{statementType}</if>
+        <if test="itemCode != null"> AND `item_code` = #{itemCode}</if>
+        <if test="itemName != null"> AND `item_name` = #{itemName}</if>
+        <if test="parentCode != null"> AND `parent_code` = #{parentCode}</if>
+        <if test="itemLevel != null"> AND `item_level` = #{itemLevel}</if>
+        <if test="sectionName != null"> AND `section_name` = #{sectionName}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="displayOrder != null"> AND `display_order` = #{displayOrder}</if>
+        <if test="defaultUnit != null"> AND `default_unit` = #{defaultUnit}</if>
+        <if test="valueSemantics != null"> AND `value_semantics` = #{valueSemantics}</if>
+        <if test="isSection != null"> AND `is_section` = #{isSection}</if>
+        <if test="isTotal != null"> AND `is_total` = #{isTotal}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="StatementItemDef" resultType="long">
+        SELECT COUNT(*)
+        FROM `statement_item_def`
+        <where>
+        <if test="statementType != null"> AND `statement_type` = #{statementType}</if>
+        <if test="itemCode != null"> AND `item_code` = #{itemCode}</if>
+        <if test="itemName != null"> AND `item_name` = #{itemName}</if>
+        <if test="parentCode != null"> AND `parent_code` = #{parentCode}</if>
+        <if test="itemLevel != null"> AND `item_level` = #{itemLevel}</if>
+        <if test="sectionName != null"> AND `section_name` = #{sectionName}</if>
+        <if test="sourceRowNo != null"> AND `source_row_no` = #{sourceRowNo}</if>
+        <if test="displayOrder != null"> AND `display_order` = #{displayOrder}</if>
+        <if test="defaultUnit != null"> AND `default_unit` = #{defaultUnit}</if>
+        <if test="valueSemantics != null"> AND `value_semantics` = #{valueSemantics}</if>
+        <if test="isSection != null"> AND `is_section` = #{isSection}</if>
+        <if test="isTotal != null"> AND `is_total` = #{isTotal}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

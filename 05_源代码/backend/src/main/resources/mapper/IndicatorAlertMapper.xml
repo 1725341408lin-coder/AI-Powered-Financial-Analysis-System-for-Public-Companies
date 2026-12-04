@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.IndicatorAlertMapper">
+
+    <resultMap id="BaseResultMap" type="IndicatorAlert">
+<result column="alert_id" property="alertId" jdbcType="NUMERIC"/>
+        <result column="indicator_id" property="indicatorId" jdbcType="NUMERIC"/>
+        <result column="param_id" property="paramId" jdbcType="NUMERIC"/>
+        <result column="alert_level" property="alertLevel" jdbcType="VARCHAR"/>
+        <result column="threshold_value" property="thresholdValue" jdbcType="DECIMAL"/>
+        <result column="actual_value" property="actualValue" jdbcType="DECIMAL"/>
+        <result column="rule_snapshot" property="ruleSnapshot" jdbcType="VARCHAR"/>
+        <result column="alert_message" property="alertMessage" jdbcType="VARCHAR"/>
+        <result column="alert_status" property="alertStatus" jdbcType="VARCHAR"/>
+        <result column="triggered_at" property="triggeredAt" jdbcType="TIMESTAMP"/>
+        <result column="handled_by" property="handledBy" jdbcType="NUMERIC"/>
+        <result column="handled_at" property="handledAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `alert_id`,
+        `indicator_id`,
+        `param_id`,
+        `alert_level`,
+        `threshold_value`,
+        `actual_value`,
+        `rule_snapshot`,
+        `alert_message`,
+        `alert_status`,
+        `triggered_at`,
+        `handled_by`,
+        `handled_at`,
+        `created_at`
+    </sql>
+
+    <insert id="insert" parameterType="IndicatorAlert" useGeneratedKeys="true" keyProperty="alertId">
+        INSERT INTO `indicator_alert`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="indicatorId != null">`indicator_id`,</if>
+            <if test="paramId != null">`param_id`,</if>
+            <if test="alertLevel != null">`alert_level`,</if>
+            <if test="thresholdValue != null">`threshold_value`,</if>
+            <if test="actualValue != null">`actual_value`,</if>
+            <if test="ruleSnapshot != null">`rule_snapshot`,</if>
+            <if test="alertMessage != null">`alert_message`,</if>
+            <if test="alertStatus != null">`alert_status`,</if>
+            <if test="handledBy != null">`handled_by`,</if>
+            <if test="handledAt != null">`handled_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="indicatorId != null">#{indicatorId},</if>
+            <if test="paramId != null">#{paramId},</if>
+            <if test="alertLevel != null">#{alertLevel},</if>
+            <if test="thresholdValue != null">#{thresholdValue},</if>
+            <if test="actualValue != null">#{actualValue},</if>
+            <if test="ruleSnapshot != null">#{ruleSnapshot},</if>
+            <if test="alertMessage != null">#{alertMessage},</if>
+            <if test="alertStatus != null">#{alertStatus},</if>
+            <if test="handledBy != null">#{handledBy},</if>
+            <if test="handledAt != null">#{handledAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="IndicatorAlert">
+        UPDATE `indicator_alert`
+        <set>
+        <if test="indicatorId != null">`indicator_id` = #{indicatorId},</if>
+        <if test="paramId != null">`param_id` = #{paramId},</if>
+        <if test="alertLevel != null">`alert_level` = #{alertLevel},</if>
+        <if test="thresholdValue != null">`threshold_value` = #{thresholdValue},</if>
+        <if test="actualValue != null">`actual_value` = #{actualValue},</if>
+        <if test="ruleSnapshot != null">`rule_snapshot` = #{ruleSnapshot},</if>
+        <if test="alertMessage != null">`alert_message` = #{alertMessage},</if>
+        <if test="alertStatus != null">`alert_status` = #{alertStatus},</if>
+        <if test="triggeredAt != null">`triggered_at` = #{triggeredAt},</if>
+        <if test="handledBy != null">`handled_by` = #{handledBy},</if>
+        <if test="handledAt != null">`handled_at` = #{handledAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        </set>
+        WHERE `alert_id` = #{alertId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `indicator_alert` WHERE `alert_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `indicator_alert`
+        WHERE `alert_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="IndicatorAlert" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `indicator_alert`
+        <where>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="paramId != null"> AND `param_id` = #{paramId}</if>
+        <if test="alertLevel != null"> AND `alert_level` = #{alertLevel}</if>
+        <if test="thresholdValue != null"> AND `threshold_value` = #{thresholdValue}</if>
+        <if test="actualValue != null"> AND `actual_value` = #{actualValue}</if>
+        <if test="ruleSnapshot != null"> AND `rule_snapshot` = #{ruleSnapshot}</if>
+        <if test="alertMessage != null"> AND `alert_message` = #{alertMessage}</if>
+        <if test="alertStatus != null"> AND `alert_status` = #{alertStatus}</if>
+        <if test="triggeredAt != null"> AND `triggered_at` = #{triggeredAt}</if>
+        <if test="handledBy != null"> AND `handled_by` = #{handledBy}</if>
+        <if test="handledAt != null"> AND `handled_at` = #{handledAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="IndicatorAlert" resultType="long">
+        SELECT COUNT(*)
+        FROM `indicator_alert`
+        <where>
+        <if test="indicatorId != null"> AND `indicator_id` = #{indicatorId}</if>
+        <if test="paramId != null"> AND `param_id` = #{paramId}</if>
+        <if test="alertLevel != null"> AND `alert_level` = #{alertLevel}</if>
+        <if test="thresholdValue != null"> AND `threshold_value` = #{thresholdValue}</if>
+        <if test="actualValue != null"> AND `actual_value` = #{actualValue}</if>
+        <if test="ruleSnapshot != null"> AND `rule_snapshot` = #{ruleSnapshot}</if>
+        <if test="alertMessage != null"> AND `alert_message` = #{alertMessage}</if>
+        <if test="alertStatus != null"> AND `alert_status` = #{alertStatus}</if>
+        <if test="triggeredAt != null"> AND `triggered_at` = #{triggeredAt}</if>
+        <if test="handledBy != null"> AND `handled_by` = #{handledBy}</if>
+        <if test="handledAt != null"> AND `handled_at` = #{handledAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        </where>
+    </select>
+
+</mapper>

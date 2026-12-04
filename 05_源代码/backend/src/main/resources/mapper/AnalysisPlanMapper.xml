@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.AnalysisPlanMapper">
+
+    <resultMap id="BaseResultMap" type="AnalysisPlan">
+<result column="plan_id" property="planId" jdbcType="NUMERIC"/>
+        <result column="user_id" property="userId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="plan_name" property="planName" jdbcType="VARCHAR"/>
+        <result column="plan_desc" property="planDesc" jdbcType="VARCHAR"/>
+        <result column="year_start" property="yearStart" jdbcType="NUMERIC"/>
+        <result column="year_end" property="yearEnd" jdbcType="NUMERIC"/>
+        <result column="share_scope" property="shareScope" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `plan_id`,
+        `user_id`,
+        `company_id`,
+        `plan_name`,
+        `plan_desc`,
+        `year_start`,
+        `year_end`,
+        `share_scope`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="AnalysisPlan" useGeneratedKeys="true" keyProperty="planId">
+        INSERT INTO `analysis_plan`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">`user_id`,</if>
+            <if test="companyId != null">`company_id`,</if>
+            <if test="planName != null">`plan_name`,</if>
+            <if test="planDesc != null">`plan_desc`,</if>
+            <if test="yearStart != null">`year_start`,</if>
+            <if test="yearEnd != null">`year_end`,</if>
+            <if test="shareScope != null">`share_scope`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="planName != null">#{planName},</if>
+            <if test="planDesc != null">#{planDesc},</if>
+            <if test="yearStart != null">#{yearStart},</if>
+            <if test="yearEnd != null">#{yearEnd},</if>
+            <if test="shareScope != null">#{shareScope},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="AnalysisPlan">
+        UPDATE `analysis_plan`
+        <set>
+        <if test="userId != null">`user_id` = #{userId},</if>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="planName != null">`plan_name` = #{planName},</if>
+        <if test="planDesc != null">`plan_desc` = #{planDesc},</if>
+        <if test="yearStart != null">`year_start` = #{yearStart},</if>
+        <if test="yearEnd != null">`year_end` = #{yearEnd},</if>
+        <if test="shareScope != null">`share_scope` = #{shareScope},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `plan_id` = #{planId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `analysis_plan` WHERE `plan_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_plan`
+        WHERE `plan_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="AnalysisPlan" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `analysis_plan`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="planName != null"> AND `plan_name` = #{planName}</if>
+        <if test="planDesc != null"> AND `plan_desc` = #{planDesc}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="shareScope != null"> AND `share_scope` = #{shareScope}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="AnalysisPlan" resultType="long">
+        SELECT COUNT(*)
+        FROM `analysis_plan`
+        <where>
+        <if test="userId != null"> AND `user_id` = #{userId}</if>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="planName != null"> AND `plan_name` = #{planName}</if>
+        <if test="planDesc != null"> AND `plan_desc` = #{planDesc}</if>
+        <if test="yearStart != null"> AND `year_start` = #{yearStart}</if>
+        <if test="yearEnd != null"> AND `year_end` = #{yearEnd}</if>
+        <if test="shareScope != null"> AND `share_scope` = #{shareScope}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

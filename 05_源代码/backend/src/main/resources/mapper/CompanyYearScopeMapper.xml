@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.CompanyYearScopeMapper">
+
+    <resultMap id="BaseResultMap" type="CompanyYearScope">
+<result column="scope_id" property="scopeId" jdbcType="NUMERIC"/>
+        <result column="company_id" property="companyId" jdbcType="NUMERIC"/>
+        <result column="report_year" property="reportYear" jdbcType="NUMERIC"/>
+        <result column="require_bs" property="requireBs" jdbcType="NUMERIC"/>
+        <result column="require_is" property="requireIs" jdbcType="NUMERIC"/>
+        <result column="require_cf" property="requireCf" jdbcType="NUMERIC"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `scope_id`,
+        `company_id`,
+        `report_year`,
+        `require_bs`,
+        `require_is`,
+        `require_cf`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="CompanyYearScope" useGeneratedKeys="true" keyProperty="scopeId">
+        INSERT INTO `company_year_scope`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="companyId != null">`company_id`,</if>
+            <if test="reportYear != null">`report_year`,</if>
+            <if test="requireBs != null">`require_bs`,</if>
+            <if test="requireIs != null">`require_is`,</if>
+            <if test="requireCf != null">`require_cf`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="companyId != null">#{companyId},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="requireBs != null">#{requireBs},</if>
+            <if test="requireIs != null">#{requireIs},</if>
+            <if test="requireCf != null">#{requireCf},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="CompanyYearScope">
+        UPDATE `company_year_scope`
+        <set>
+        <if test="companyId != null">`company_id` = #{companyId},</if>
+        <if test="reportYear != null">`report_year` = #{reportYear},</if>
+        <if test="requireBs != null">`require_bs` = #{requireBs},</if>
+        <if test="requireIs != null">`require_is` = #{requireIs},</if>
+        <if test="requireCf != null">`require_cf` = #{requireCf},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `scope_id` = #{scopeId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `company_year_scope` WHERE `scope_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `company_year_scope`
+        WHERE `scope_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="CompanyYearScope" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `company_year_scope`
+        <where>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="requireBs != null"> AND `require_bs` = #{requireBs}</if>
+        <if test="requireIs != null"> AND `require_is` = #{requireIs}</if>
+        <if test="requireCf != null"> AND `require_cf` = #{requireCf}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="CompanyYearScope" resultType="long">
+        SELECT COUNT(*)
+        FROM `company_year_scope`
+        <where>
+        <if test="companyId != null"> AND `company_id` = #{companyId}</if>
+        <if test="reportYear != null"> AND `report_year` = #{reportYear}</if>
+        <if test="requireBs != null"> AND `require_bs` = #{requireBs}</if>
+        <if test="requireIs != null"> AND `require_is` = #{requireIs}</if>
+        <if test="requireCf != null"> AND `require_cf` = #{requireCf}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

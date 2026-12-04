@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: financial-analysis-backend
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 100MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/financial_analysis?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+mybatis:
+  type-aliases-package: com.financial.analysis.domain
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  # 生产环境务必替换为随机密钥并通过环境变量注入；HS256 要求至少 32 字节
+  secret: ${JWT_SECRET:financial-analysis-jwt-secret-key-change-me-0123456789}
+  # 令牌有效期（毫秒），默认 24 小时
+  expiration: 86400000
+
+# 大模型 API 网关配置（一期采用 API 接口，非本地部署）
+ai:
+  api:
+    url: ${AI_API_URL:}          # 填入实际大模型接口地址
+    key: ${AI_API_KEY:}          # 填入 API Key
+    model: ${AI_API_MODEL:}      # 模型名称
+
+logging:
+  level:
+    com.financial.analysis.mapper: debug
+
+app:
+  # 上传的原始报表文件留存目录（容器内路径，已挂载到宿主机 ./uploads）
+  upload-dir: ${UPLOAD_DIR:./uploads}

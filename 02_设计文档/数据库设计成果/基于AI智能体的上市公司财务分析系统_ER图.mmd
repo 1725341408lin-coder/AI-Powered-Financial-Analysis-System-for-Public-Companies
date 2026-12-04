@@ -1,0 +1,261 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DCE6F1","primaryTextColor":"#1F2937","primaryBorderColor":"#1F4E79","lineColor":"#2E7D5B","fontFamily":"Microsoft YaHei, Arial","fontSize":"14px"},"er":{"diagramPadding":30}}}%%
+erDiagram
+  sys_role {
+    VARCHAR role_code PK "角色编码"
+    TINYINT status "状态：1启用，0停用"
+  }
+  sys_user {
+    BIGINT user_id PK "用户主键"
+    VARCHAR username UK "登录账号"
+    VARCHAR role_code FK "角色编码"
+    TINYINT status "状态：1正常，0停用"
+  }
+  company_info {
+    BIGINT company_id PK "公司主键"
+    VARCHAR stock_code UK "证券代码"
+    VARCHAR company_name "公司名称"
+    TINYINT status "状态：1正常，0停用"
+  }
+  sys_user_preference {
+    BIGINT user_id PK, FK "用户主键"
+    BIGINT default_company_id FK "默认公司"
+  }
+  company_year_scope {
+    BIGINT scope_id PK "覆盖范围主键"
+    BIGINT company_id FK "公司主键"
+    SMALLINT report_year "覆盖年度"
+  }
+  user_company_follow {
+    BIGINT follow_id PK "关注主键"
+    BIGINT user_id FK "用户主键"
+    BIGINT company_id FK "公司主键"
+  }
+  sys_dict {
+    BIGINT dict_id PK "字典主键"
+    VARCHAR item_code "字典项编码"
+    VARCHAR item_name "字典项名称"
+    TINYINT status "状态：1启用，0停用"
+  }
+  sys_param {
+    BIGINT param_id PK "参数主键"
+    VARCHAR param_key UK "参数编码"
+    TEXT param_value "参数值"
+    BIGINT updated_by FK "最近修改人"
+  }
+  sys_log {
+    BIGINT log_id PK "日志主键"
+    BIGINT user_id FK "操作用户"
+  }
+  import_batch {
+    BIGINT batch_id PK "导入批次主键"
+    VARCHAR batch_no UK "导入批次编号"
+    BIGINT company_id FK "公司主键"
+    SMALLINT report_year "导入年度"
+    BIGINT operator_id FK "操作人"
+    VARCHAR status "状态：PENDING/PARSING/PARTIAL_SUCCESS/SUCCESS/FAILED"
+  }
+  financial_report {
+    BIGINT report_id PK "报告主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "报告截止日期"
+    SMALLINT report_year "报告年度"
+    VARCHAR report_type "期间类型：Q1/H1/Q3/ANNUAL"
+    VARCHAR statement_type "报表类型：BS资产负债表/IS利润表/CF现金流量表"
+    VARCHAR report_scope "报表口径：UNKNOWN/CONSOLIDATED/PARENT"
+    VARCHAR value_basis "数值口径：POINT时点/CUMULATIVE累计"
+    TINYINT data_status "数据状态：0草稿，1已归档"
+    VARCHAR unit "默认金额单位"
+    BIGINT imported_by FK "导入人"
+  }
+  import_error {
+    BIGINT error_id PK "错误主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT report_id FK "关联报告"
+    INT source_row_no "源文件行号，标题行可为0"
+    SMALLINT source_column_no "源数据列号，B列为2"
+  }
+  report_validation {
+    BIGINT validation_id PK "校验结果主键"
+    BIGINT batch_id FK "导入批次"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "校验报告日期"
+    BIGINT primary_report_id FK "主报告"
+    BIGINT related_report_id FK "关联报告"
+  }
+  statement_item_def {
+    BIGINT item_def_id PK "科目定义主键"
+    VARCHAR statement_type "适用报表：BS/IS/CF"
+    VARCHAR item_code "标准科目编码"
+    VARCHAR item_name "标准科目名称"
+    INT source_row_no "源模板行号"
+    TINYINT status "状态：1启用，0停用"
+  }
+  report_item {
+    BIGINT item_id PK "科目明细主键"
+    BIGINT report_id FK "关联报告"
+    BIGINT item_def_id FK "标准科目定义"
+    VARCHAR item_code "科目编码快照"
+    VARCHAR item_name "科目名称快照"
+    DECIMAL amount "原始金额或每股数值，空白保持NULL"
+    VARCHAR unit "金额单位或元/股"
+    SMALLINT report_year "报告年度"
+    INT source_row_no "源文件行号"
+    SMALLINT source_column_no "源数据列号，B列为2"
+  }
+  financial_indicator {
+    BIGINT indicator_id PK "指标主键"
+    BIGINT company_id FK "公司主键"
+    DATE report_date "指标对应报告日期"
+    SMALLINT report_year "报告年度"
+    VARCHAR report_type "期间类型：Q1/H1/Q3/ANNUAL"
+    VARCHAR report_scope "报表口径"
+    VARCHAR indicator_code "指标编码"
+    VARCHAR indicator_name "指标名称"
+    DECIMAL indicator_value "指标值，无法计算时为NULL"
+    VARCHAR unit "单位：%、倍、次等"
+  }
+  indicator_alert {
+    BIGINT alert_id PK "预警主键"
+    BIGINT indicator_id FK "财务指标"
+    BIGINT param_id FK "阈值参数"
+    VARCHAR alert_status "状态：PENDING/ACKNOWLEDGED/RESOLVED"
+    BIGINT handled_by FK "处理人"
+  }
+  analysis_plan {
+    BIGINT plan_id PK "方案主键"
+    BIGINT user_id FK "创建人"
+    BIGINT company_id FK "默认分析公司"
+    VARCHAR plan_name "方案名称"
+  }
+  analysis_plan_indicator {
+    BIGINT plan_item_id PK "方案指标主键"
+    BIGINT plan_id FK "分析方案"
+    VARCHAR indicator_code "指标编码"
+  }
+  analysis_task {
+    BIGINT task_id PK "任务主键"
+    VARCHAR task_no UK "任务编号"
+    BIGINT user_id FK "发起人"
+    BIGINT plan_id FK "分析方案"
+    BIGINT company_id FK "分析公司"
+    VARCHAR task_type "任务类型：CUSTOM/PROFITABILITY/OVERALL/COMPARE/SCORE"
+    VARCHAR status "状态：DRAFT/QUEUED/RUNNING/SUCCESS/FAILED/CANCELLED"
+  }
+  analysis_result {
+    BIGINT result_id PK "结果主键"
+    BIGINT task_id FK "分析任务"
+    BIGINT plan_id FK "分析方案"
+    BIGINT company_id FK "公司主键"
+    BIGINT indicator_id FK "关联指标"
+    DATE report_date "结果对应报告日期"
+    SMALLINT report_year "报告年度"
+    VARCHAR indicator_code "指标编码"
+    DECIMAL indicator_value "指标结果值"
+  }
+  analysis_report {
+    BIGINT report_file_id PK "分析报告主键"
+    BIGINT task_id FK "关联分析任务"
+    BIGINT user_id FK "生成人"
+    BIGINT company_id FK "公司主键"
+  }
+  comparison_view {
+    BIGINT view_id PK "对比视图主键"
+    BIGINT user_id FK "创建人"
+    VARCHAR view_name "视图名称"
+    VARCHAR indicator_code "对比指标编码"
+  }
+  comparison_view_company {
+    BIGINT view_company_id PK "视图公司主键"
+    BIGINT view_id FK "对比视图"
+    BIGINT company_id FK "公司主键"
+  }
+  chat_session {
+    BIGINT session_id PK "会话主键"
+    BIGINT user_id FK "所属用户"
+    BIGINT company_id FK "默认数据公司"
+    VARCHAR title "会话标题"
+  }
+  chat_message {
+    BIGINT message_id PK "消息主键"
+    BIGINT session_id FK "所属会话"
+    VARCHAR message_role "消息角色：USER/ASSISTANT/SYSTEM"
+    TEXT content "消息纯文本内容"
+  }
+  chat_source {
+    BIGINT source_id PK "来源引用主键"
+    BIGINT message_id FK "AI消息"
+    BIGINT report_id FK "来源报告"
+    BIGINT report_item_id FK "来源科目明细"
+    BIGINT indicator_id FK "来源财务指标"
+    SMALLINT report_year "来源报告年度"
+  }
+  sys_announcement {
+    BIGINT announcement_id PK "公告主键"
+    BIGINT publisher_id FK "发布人"
+    VARCHAR title "公告标题"
+    TEXT content "公告正文"
+    VARCHAR status "状态：DRAFT/PUBLISHED/OFFLINE"
+  }
+  notification {
+    BIGINT notification_id PK "通知主键"
+    BIGINT user_id FK "接收用户"
+    BIGINT alert_id FK "关联指标预警"
+    BIGINT announcement_id FK "关联系统公告"
+    VARCHAR notification_type "类型：ALERT/IMPORT/ANNOUNCEMENT/SYSTEM"
+    VARCHAR title "消息标题"
+    VARCHAR content "消息摘要"
+    TINYINT is_read "是否已读：0否，1是"
+  }
+  sys_role ||--o{ sys_user : "role_code"
+  sys_user ||--o{ sys_user_preference : "user_id"
+  company_info ||--o{ sys_user_preference : "default_company_id"
+  company_info ||--o{ company_year_scope : "company_id"
+  sys_user ||--o{ user_company_follow : "user_id"
+  company_info ||--o{ user_company_follow : "company_id"
+  sys_user ||--o{ sys_param : "updated_by"
+  sys_user ||--o{ sys_log : "user_id"
+  company_info ||--o{ import_batch : "company_id"
+  sys_user ||--o{ import_batch : "operator_id"
+  import_batch ||--o{ financial_report : "batch_id"
+  company_info ||--o{ financial_report : "company_id"
+  sys_user ||--o{ financial_report : "imported_by"
+  import_batch ||--o{ import_error : "batch_id"
+  financial_report ||--o{ import_error : "report_id"
+  import_batch ||--o{ report_validation : "batch_id"
+  company_info ||--o{ report_validation : "company_id"
+  financial_report ||--o{ report_validation : "primary_report_id"
+  financial_report ||--o{ report_validation : "related_report_id"
+  financial_report ||--o{ report_item : "report_id"
+  statement_item_def ||--o{ report_item : "item_def_id"
+  company_info ||--o{ financial_indicator : "company_id"
+  financial_indicator ||--o{ indicator_alert : "indicator_id"
+  sys_param ||--o{ indicator_alert : "param_id"
+  sys_user ||--o{ indicator_alert : "handled_by"
+  sys_user ||--o{ analysis_plan : "user_id"
+  company_info ||--o{ analysis_plan : "company_id"
+  analysis_plan ||--o{ analysis_plan_indicator : "plan_id"
+  sys_user ||--o{ analysis_task : "user_id"
+  analysis_plan ||--o{ analysis_task : "plan_id"
+  company_info ||--o{ analysis_task : "company_id"
+  analysis_task ||--o{ analysis_result : "task_id"
+  analysis_plan ||--o{ analysis_result : "plan_id"
+  company_info ||--o{ analysis_result : "company_id"
+  financial_indicator ||--o{ analysis_result : "indicator_id"
+  analysis_task ||--o{ analysis_report : "task_id"
+  sys_user ||--o{ analysis_report : "user_id"
+  company_info ||--o{ analysis_report : "company_id"
+  sys_user ||--o{ comparison_view : "user_id"
+  comparison_view ||--o{ comparison_view_company : "view_id"
+  company_info ||--o{ comparison_view_company : "company_id"
+  sys_user ||--o{ chat_session : "user_id"
+  company_info ||--o{ chat_session : "company_id"
+  chat_session ||--o{ chat_message : "session_id"
+  chat_message ||--o{ chat_source : "message_id"
+  financial_report ||--o{ chat_source : "report_id"
+  report_item ||--o{ chat_source : "report_item_id"
+  financial_indicator ||--o{ chat_source : "indicator_id"
+  sys_user ||--o{ sys_announcement : "publisher_id"
+  sys_user ||--o{ notification : "user_id"
+  indicator_alert ||--o{ notification : "alert_id"
+  sys_announcement ||--o{ notification : "announcement_id"

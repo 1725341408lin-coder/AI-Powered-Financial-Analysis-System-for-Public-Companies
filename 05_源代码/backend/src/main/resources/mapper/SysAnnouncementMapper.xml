@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.analysis.mapper.SysAnnouncementMapper">
+
+    <resultMap id="BaseResultMap" type="SysAnnouncement">
+<result column="announcement_id" property="announcementId" jdbcType="NUMERIC"/>
+        <result column="publisher_id" property="publisherId" jdbcType="NUMERIC"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="published_at" property="publishedAt" jdbcType="TIMESTAMP"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        `announcement_id`,
+        `publisher_id`,
+        `title`,
+        `content`,
+        `status`,
+        `published_at`,
+        `created_at`,
+        `updated_at`
+    </sql>
+
+    <insert id="insert" parameterType="SysAnnouncement" useGeneratedKeys="true" keyProperty="announcementId">
+        INSERT INTO `sys_announcement`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="publisherId != null">`publisher_id`,</if>
+            <if test="title != null">`title`,</if>
+            <if test="content != null">`content`,</if>
+            <if test="status != null">`status`,</if>
+            <if test="publishedAt != null">`published_at`,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="publisherId != null">#{publisherId},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="status != null">#{status},</if>
+            <if test="publishedAt != null">#{publishedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="SysAnnouncement">
+        UPDATE `sys_announcement`
+        <set>
+        <if test="publisherId != null">`publisher_id` = #{publisherId},</if>
+        <if test="title != null">`title` = #{title},</if>
+        <if test="content != null">`content` = #{content},</if>
+        <if test="status != null">`status` = #{status},</if>
+        <if test="publishedAt != null">`published_at` = #{publishedAt},</if>
+        <if test="createdAt != null">`created_at` = #{createdAt},</if>
+        <if test="updatedAt != null">`updated_at` = #{updatedAt},</if>
+        </set>
+        WHERE `announcement_id` = #{announcementId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `sys_announcement` WHERE `announcement_id` = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_announcement`
+        WHERE `announcement_id` = #{id}
+    </select>
+
+    <select id="selectList" parameterType="SysAnnouncement" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `sys_announcement`
+        <where>
+        <if test="publisherId != null"> AND `publisher_id` = #{publisherId}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="content != null"> AND `content` = #{content}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="publishedAt != null"> AND `published_at` = #{publishedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="count" parameterType="SysAnnouncement" resultType="long">
+        SELECT COUNT(*)
+        FROM `sys_announcement`
+        <where>
+        <if test="publisherId != null"> AND `publisher_id` = #{publisherId}</if>
+        <if test="title != null"> AND `title` = #{title}</if>
+        <if test="content != null"> AND `content` = #{content}</if>
+        <if test="status != null"> AND `status` = #{status}</if>
+        <if test="publishedAt != null"> AND `published_at` = #{publishedAt}</if>
+        <if test="createdAt != null"> AND `created_at` = #{createdAt}</if>
+        <if test="updatedAt != null"> AND `updated_at` = #{updatedAt}</if>
+        </where>
+    </select>
+
+</mapper>

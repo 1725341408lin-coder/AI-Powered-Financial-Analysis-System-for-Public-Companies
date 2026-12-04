@@ -1,0 +1,6 @@
+# 忽略构建产物与本地环境配置
+target/
+dist/
+.env
+.idea/
+*.iml
